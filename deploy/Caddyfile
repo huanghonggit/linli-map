@@ -12,6 +12,9 @@
 	handle /api/* {
 		reverse_proxy api:8787
 	}
+	handle /models/immersive/* {
+		reverse_proxy api:8787
+	}
 	handle {
 		root * /srv/linli
 		@entry path / /index.html /sw.js

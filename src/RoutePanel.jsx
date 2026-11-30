@@ -12,6 +12,8 @@ import {
   LocateOff,
   LoaderCircle,
   Flag,
+  Glasses,
+  Camera,
 } from "lucide-react";
 import { distanceText, direction } from "./geo.js";
 import { speak } from "./services.js";
@@ -21,6 +23,8 @@ export default function RoutePanel({
   voice,
   onEnd,
   onRecognizePoint,
+  onEnterVr,
+  onEnterAr,
 }) {
   const { target, route, phase, mode, guide, error } = nav;
   const busy = ["loading", "locating", "routing"].includes(phase),
@@ -131,6 +135,30 @@ export default function RoutePanel({
             <Navigation size={20} />
             从当前位置开始导航
           </button>
+          {(onEnterVr || onEnterAr) && (
+            <div className="route-immersive-pair">
+              {onEnterVr && (
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={onEnterVr}
+                >
+                  <Glasses size={18} />
+                  VR 模拟走一遍
+                </button>
+              )}
+              {onEnterAr && (
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={onEnterAr}
+                >
+                  <Camera size={18} />
+                  AR 实景指路
+                </button>
+              )}
+            </div>
+          )}
         </>
       )}
       {running && (
@@ -197,6 +225,16 @@ export default function RoutePanel({
                 再听一遍
               </button>
             )
+          )}
+          {onEnterAr && (
+            <button
+              type="button"
+              className="secondary wide"
+              onClick={onEnterAr}
+            >
+              <Camera size={18} />
+              打开 AR 实景指路
+            </button>
           )}
           <button className="secondary wide" onClick={onEnd}>
             结束导航

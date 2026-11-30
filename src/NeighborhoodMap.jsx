@@ -32,6 +32,8 @@ import {
   X,
   House,
   Sun,
+  Glasses,
+  HardDrive,
 } from "lucide-react";
 import { modelArea, modelPath } from "./modelAreas.js";
 import { flatMap, globeMap } from "./mapEngines.js";
@@ -74,6 +76,11 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
     route,
     fix,
     notify,
+    activePack,
+    activePackInstalled,
+    onEnterVr,
+    onEnterAr,
+    onOpenPacks,
   },
   ref,
 ) {
@@ -574,6 +581,49 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
           <button onClick={() => onRecognize("junction")}><Signpost />认路口</button>
           <button onClick={() => onRecognize("shop")}><Store />认店铺</button>
         </div>}
+        {(onEnterVr || onEnterAr || onOpenPacks) && (
+          <div className="immersive-entry" role="group" aria-label="VR与AR离线实景认路">
+            {onEnterVr && (
+              <button
+                type="button"
+                className="vr-launch-btn"
+                onClick={onEnterVr}
+                title={
+                  activePack
+                    ? `进入「${activePack.name}」第一人称 VR 街景`
+                    : "选择 10 公里离线实景空间进入 VR 漫游"
+                }
+              >
+                <Glasses size={18} />
+                VR 认路
+              </button>
+            )}
+            {onEnterAr && (
+              <button
+                type="button"
+                className="ar-launch-btn"
+                onClick={onEnterAr}
+                title="开启 AR 实景路牌指路"
+              >
+                <Camera size={18} />
+                AR 实景
+              </button>
+            )}
+            {onOpenPacks && (
+              <button
+                type="button"
+                className={
+                  "pack-launch-btn" + (activePackInstalled ? " ready" : "")
+                }
+                onClick={onOpenPacks}
+                title="查看并自选下载 10 公里离线实景空间包"
+              >
+                <HardDrive size={17} />
+                {activePackInstalled ? "离线已就绪" : "离线空间包"}
+              </button>
+            )}
+          </div>
+        )}
         <button ref={full.toggleRef} className="map-expand" onClick={full.toggle} aria-pressed={full.expanded}>
           {full.expanded ? <Minimize /> : <Maximize />}{full.expanded ? "退出全屏" : "全屏地图"}
         </button>

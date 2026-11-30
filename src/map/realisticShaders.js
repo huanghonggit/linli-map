@@ -318,22 +318,21 @@ export function createRealisticBuildingMaterial(uniforms) {
 
         vec3 col;
         if (abs(N.y) > 0.38) {
-          // Flat or pitched roof: fuse authentic satellite roof coloration with architectural texture & lighting.
+          // Flat or pitched roof: preserve authentic satellite orthophoto rooftop detail with natural solar shading.
           bool pitched = abs(N.y) < 0.88;
           if (pitched) {
-            float tileLines = stripeAA(vWorldPos.x + vWorldPos.z, 0.75, 0.06);
-            vec3 clayRoof = mix(satCol, vec3(0.46, 0.27, 0.21), 0.42);
-            clayRoof *= (1.0 - 0.14 * tileLines);
-            col = clayRoof * (envLight * 0.92 + directLight * 1.15);
+            float tileLines = stripeAA(vWorldPos.x + vWorldPos.z, 0.85, 0.05);
+            vec3 clayRoof = mix(satCol, vec3(0.42, 0.28, 0.22), 0.24);
+            clayRoof *= (1.0 - 0.09 * tileLines);
+            col = clayRoof * (envLight * 0.94 + directLight * 1.12);
           } else {
-            float roofGrid = max(stripeAA(vWorldPos.x, 4.5, 0.05), stripeAA(vWorldPos.z, 4.5, 0.05));
-            float detailFade = 1.0 - smoothstep(260.0, 900.0, dist);
-            vec3 roofBase = mix(satCol, satCol * 0.92 + vec3(0.06, 0.062, 0.065), 0.22);
-            roofBase *= (1.0 - 0.09 * roofGrid * detailFade);
-            col = roofBase * (envLight + directLight * 0.92);
+            float roofGrid = max(stripeAA(vWorldPos.x, 5.5, 0.04), stripeAA(vWorldPos.z, 5.5, 0.04));
+            float detailFade = 1.0 - smoothstep(180.0, 750.0, dist);
+            vec3 roofBase = satCol * (1.0 - 0.045 * roofGrid * detailFade);
+            col = roofBase * (envLight * 0.98 + directLight * 0.88);
           }
         } else {
-          // Architectural procedural facade tailored by real building height & satellite wall-tone cue.
+          // Photorealistic urban facade harmonized closely with satellite color cues (no cartoonish blue blocks).
           vec2 tangent = normalize(vec2(N.z, -N.x));
           if (tangent.x < -0.001 || (abs(tangent.x) < 0.001 && tangent.y < 0.0)) tangent = -tangent;
           float u = dot(vWorldPos.xz, tangent);
@@ -346,61 +345,64 @@ export function createRealisticBuildingMaterial(uniforms) {
           float floorHeight = mix(3.05, 3.55, isTower);
           float floors = max(1.0, floor(totalH / floorHeight + 0.5));
           float v = relY * floors / totalH;
-          float bayWidth = mix(3.1, 2.4, isTower);
+          float bayWidth = mix(3.2, 2.35, isTower);
           vec2 bay = vec2(u / bayWidth, v);
           vec2 f = fract(bay);
           vec2 aa = clamp(fwidth(bay), vec2(0.003), vec2(0.18));
 
           // Fade fine windows smoothly at far range to avoid moire shimmer.
-          float lod = 1.0 - smoothstep(650.0, 2200.0, dist);
+          float lod = 1.0 - smoothstep(550.0, 1900.0, dist);
 
-          // Wall base palette derived from natural Chinese urban facades + subtle satellite tint harmonization
-          vec3 lowTone = mix(vec3(0.76, 0.72, 0.65), vec3(0.68, 0.63, 0.57), bldSeed);
-          vec3 midTone = mix(vec3(0.80, 0.78, 0.73), vec3(0.71, 0.72, 0.70), bldSeed);
-          vec3 towerTone = mix(vec3(0.45, 0.52, 0.58), vec3(0.32, 0.39, 0.46), bldSeed);
+          // Wall base palette derived from natural Chinese urban stone/plaster harmonized with real satellite imagery
+          vec3 lowTone = mix(vec3(0.68, 0.65, 0.60), vec3(0.58, 0.54, 0.49), bldSeed);
+          vec3 midTone = mix(vec3(0.73, 0.71, 0.67), vec3(0.63, 0.63, 0.61), bldSeed);
+          vec3 towerTone = mix(vec3(0.36, 0.41, 0.46), vec3(0.26, 0.31, 0.36), bldSeed);
           vec3 wallBase = mix(mix(lowTone, midTone, isMidRise), towerTone, isTower);
-          wallBase = mix(wallBase, satCol * 1.08 + vec3(0.18), 0.16);
+          wallBase = mix(wallBase, satCol * 1.05 + vec3(0.12), 0.34);
+          // Subtle concrete/plaster surface grain up close
+          float plaster = (hash12(floor(vec2(u * 2.5, relY * 2.5))) - 0.5) * 0.045 * lod;
+          wallBase *= (1.0 + plaster);
 
           // Ground-floor podium / street-level shopfront band (0..3.7m)
-          float podium = 1.0 - smoothstep(3.2, 3.9, relY);
-          vec3 podiumCol = mix(vec3(0.34, 0.33, 0.31), vec3(0.46, 0.43, 0.39), bldSeed);
-          wallBase = mix(wallBase, podiumCol, podium * 0.72);
+          float podium = 1.0 - smoothstep(3.1, 3.8, relY);
+          vec3 podiumCol = mix(vec3(0.30, 0.29, 0.27), vec3(0.41, 0.38, 0.35), bldSeed);
+          wallBase = mix(wallBase, podiumCol, podium * 0.76);
 
           // Horizontal slab / balcony banding
-          float slabShadow = stripeAA(v + 0.03, 1.0, mix(0.08, 0.12, isTower));
-          wallBase *= (1.0 - 0.17 * slabShadow * lod);
+          float slabShadow = stripeAA(v + 0.03, 1.0, mix(0.09, 0.13, isTower));
+          wallBase *= (1.0 - 0.19 * slabShadow * lod);
 
-          // Window opening geometry
-          vec2 winMin = mix(vec2(0.18, 0.24), vec2(0.07, 0.14), isTower);
-          vec2 winMax = mix(vec2(0.82, 0.84), vec2(0.93, 0.90), isTower);
+          // Realistic recessed window proportions
+          vec2 winMin = mix(vec2(0.22, 0.28), vec2(0.08, 0.16), isTower);
+          vec2 winMax = mix(vec2(0.78, 0.80), vec2(0.92, 0.88), isTower);
           vec2 opening = smoothstep(winMin - aa, winMin + aa, f) * (1.0 - smoothstep(winMax - aa, winMax + aa, f));
           float winMask = opening.x * opening.y
             * (1.0 - smoothstep(totalH - 0.55, totalH - 0.2, relY))
             * smoothstep(0.65, 1.35, relY)
             * lod;
 
-          // Glass color with sky reflection, subtle interior variation & specular sun glint
+          // Natural dark-slate architectural glass reflection (muted, photo-consistent)
           float cellVar = hash12(floor(bay) + floor(bldSeed * 19.0));
-          float fresnel = pow(1.0 - max(dot(V, N), 0.0), 2.5);
-          vec3 skyRefl = mix(skyHorizon, skyZenith, clamp(f.y * 0.7 + 0.2, 0.0, 1.0));
-          vec3 interior = mix(vec3(0.11, 0.16, 0.20), vec3(0.28, 0.33, 0.35), cellVar);
-          vec3 glassCol = mix(interior, skyRefl * 0.78, mix(0.38, 0.68, isTower) + fresnel * 0.25);
+          float fresnel = pow(1.0 - max(dot(V, N), 0.0), 2.8);
+          vec3 skyRefl = mix(skyHorizon, skyZenith, clamp(f.y * 0.65 + 0.2, 0.0, 1.0)) * 0.52;
+          vec3 interior = mix(vec3(0.09, 0.11, 0.13), vec3(0.21, 0.23, 0.24), cellVar);
+          vec3 glassCol = mix(interior, skyRefl, mix(0.26, 0.52, isTower) + fresnel * 0.22);
           // Upper curtain / blinds shade inside window
-          glassCol *= mix(1.0, 0.58, smoothstep(0.72, 0.86, f.y));
+          glassCol *= mix(1.0, 0.56, smoothstep(0.70, 0.85, f.y));
           // Mullion frame
-          float mullion = max(stripeAA(u - bayWidth * 0.5, bayWidth, 0.07), stripeAA(v - 0.56, 1.0, 0.03));
-          glassCol = mix(glassCol, vec3(0.32, 0.35, 0.36), mullion * 0.7);
+          float mullion = max(stripeAA(u - bayWidth * 0.5, bayWidth, 0.065), stripeAA(v - 0.55, 1.0, 0.028));
+          glassCol = mix(glassCol, vec3(0.26, 0.28, 0.29), mullion * 0.72);
 
           vec3 albedo = mix(wallBase, glassCol, winMask);
           // Roof parapet coping band along the top 0.45m of wall
           float parapet = 1.0 - smoothstep(0.22, 0.48, totalH - relY);
-          albedo = mix(albedo, vec3(0.62, 0.63, 0.61), parapet * 0.55);
+          albedo = mix(albedo, mix(vec3(0.56, 0.57, 0.55), satCol, 0.35), parapet * 0.58);
 
-          // Ground contact ambient occlusion anchors buildings realistically onto streets
-          float groundAO = mix(0.66, 1.0, smoothstep(0.0, 3.8, relY));
-          // Vertical orientation shading & solar specular on glass
+          // Ground contact ambient occlusion anchors buildings realistically onto satellite ground
+          float groundAO = mix(0.62, 1.0, smoothstep(0.0, 4.2, relY));
+          // Vertical orientation shading & subtle solar specular on glass
           vec3 H = normalize(L + V);
-          float glassSpec = pow(max(dot(N, H), 0.0), 42.0) * winMask * mix(0.22, 0.65, isTower);
+          float glassSpec = pow(max(dot(N, H), 0.0), 48.0) * winMask * mix(0.16, 0.52, isTower);
 
           col = albedo * (envLight + directLight) * groundAO + sunColor * glassSpec;
         }

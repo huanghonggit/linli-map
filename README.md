@@ -24,6 +24,24 @@ python tools/model/rasters.py tianjin
 python tools/model/buildings.py tianjin --infer-roofs
 ```
 
+## 10 公里离线真实现实空间与 VR / AR 实景认路（v2.2）
+
+为帮助长辈出门前在家“先身临其境认一遍路”，项目新增 **10 公里半径高精离线真实空间构建引擎**（`tools/model/build_immersive_10km.py`）、**用户自主可选的离线空间包下载中心**，以及 **VR 第一人称街区漫游** 与 **AR 后置相机实景指路**：
+
+- **开源高精多源数据融合**：
+  - **Overture Maps Foundation**（DuckDB + S3 GeoParquet 3D 建筑轮廓与楼高融合，加 `--overture` 开启）；
+  - **OpenStreetMap PBF**（10 公里全域分级道路/车道宽、斑马线与方向角、红绿灯、中式蓝底白字路口路牌、河湖水系、公园绿地、行道树与实名地标/公交地铁站）；
+  - **Esri World Imagery / Wayback**（10 公里全域正射航拍 + 核心 3.6 公里 `1.75 m/px` 高清离线航拍）；
+  - **GEDTM30 v1.2 + Copernicus GLO-90** 真实地形高程与 **CNBH-10m** 楼高遥感补全。
+- **用户自选离线下载（不强制占用存储）**：构建好的空间包位于 `public/models/immersive/` 并通过 `/api/offline-packs` 发布。用户进入页面后可自由选择 **下载到本机离线使用**（基于 Cache API 持久化与 6 并发断点续传）、**暂不下载，先在线流式体验 VR**，或随时 **一键删除释放空间**；Android APK 安装包保持轻量化，仅按用户选择从服务端下载所需城市包。
+- **VR 第一人称认路模拟**：1.65 米真人眼高、6×6 空间分块流式加载真实沥青路面与双黄线/虚线/路缘石、斑马线、动态红绿灯、自动朝向的蓝白路口路牌、波动水体、成排行道树与 LoD2 楼宇；支持 360° 拖屏与手机陀螺仪体感环看、纸盒 VR 双眼分屏、高处俯瞰切换、大按钮步行与语音播报周围地标，以及在规划路线后 **「沿路线模拟走一遍」**。
+- **AR 实景相机指路**：调用手机后置摄像头与罗盘/陀螺仪，在真实画面上叠加 3D 透视目标箭头与 10 公里离线空间包中的真实路口/地标浮动铭牌（无摄像头设备自动进入可拖动罗盘的模拟实景模式）。
+
+```powershell
+# 构建单个或全部 4 个城市的 10 公里离线真实空间包（加 --overture 融合 Overture Maps S3 3D 建筑）
+python tools/model/build_immersive_10km.py hangzhou ruiheyuan shanghai tianjin
+```
+
 ## 用户系统与管理员后台
 
 项目内置基于 Node.js 22 原生 SQLite（WAL）的全栈后端服务（`server/`），提供用户账号云端同步与管理员 RBAC 控制台：
@@ -75,6 +93,7 @@ npm test
 ```powershell
 python tests/browser_smoke.py http://127.0.0.1:8787
 python tests/auth_admin_browser.py http://127.0.0.1:8787
+python tests/immersive_vr_ar_browser.py http://127.0.0.1:8787
 ```
 
 ## 服务器上的隔离部署

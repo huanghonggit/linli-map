@@ -45,6 +45,8 @@ export function loadConfig(overrides = {}) {
       "Admin@123456",
     modelsDir:
       overrides.modelsDir || resolve(rootDir, "public/models/v1"),
+    immersiveDir:
+      overrides.immersiveDir || resolve(rootDir, "public/models/immersive"),
     staticDir:
       overrides.staticDir !== undefined
         ? overrides.staticDir

@@ -153,9 +153,81 @@ function scanModelAreas(modelsDir) {
   return results.sort((a, b) => a.id.localeCompare(b.id));
 }
 
-function serveStaticFile(req, res, staticDir, pathname) {
+function scanImmersivePacks(immersiveDir) {
+  const empty = { version: "2.2.0", generatedAt: "", packs: [] };
+  if (!immersiveDir || !existsSync(immersiveDir)) return empty;
+  const catalogPath = resolve(immersiveDir, "catalog.json");
+  if (existsSync(catalogPath)) {
+    try {
+      const parsed = JSON.parse(readFileSync(catalogPath, "utf-8"));
+      if (Array.isArray(parsed?.packs)) return parsed;
+    } catch {
+      /* fallback to scanning subdirectories */
+    }
+  }
+  const packs = [];
+  for (const entry of readdirSync(immersiveDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const packPath = resolve(immersiveDir, entry.name, "pack.json");
+    if (!existsSync(packPath)) continue;
+    try {
+      const m = JSON.parse(readFileSync(packPath, "utf-8"));
+      packs.push({
+        id: m.id || entry.name,
+        city: m.city || entry.name,
+        name: m.name || entry.name,
+        lon: m.lon,
+        lat: m.lat,
+        radiusKm: m.radiusKm || Math.round((m.radius || 10000) / 1000),
+        version: m.version || "2.2.0",
+        builtAt: m.builtAt || "",
+        totalBytes: m.totalBytes || 0,
+        totalMB: m.totalMB || Number(((m.totalBytes || 0) / (1024 * 1024)).toFixed(2)),
+        fileCount: Array.isArray(m.files) ? m.files.length : 0,
+        stats: m.stats || {},
+        sources: m.sources || [],
+        previewUrl: `/models/immersive/${m.id || entry.name}/${m.imagery?.overview || "overview.jpg"}`,
+        manifestUrl: `/models/immersive/${m.id || entry.name}/pack.json`,
+      });
+    } catch {
+      /* ignore corrupt pack manifest */
+    }
+  }
+  packs.sort((a, b) => a.id.localeCompare(b.id));
+  return { version: "2.2.0", generatedAt: new Date().toISOString(), packs };
+}
+
+function serveStaticFile(req, res, staticDir, pathname, immersiveDir = null) {
   let rel = decodeURIComponent(pathname);
   if (rel === "/") rel = "/index.html";
+
+  // Serve 10 km offline immersive packs directly from public/models/immersive so newly built packs appear without rebuilding dist
+  if (immersiveDir && rel.startsWith("/models/immersive/")) {
+    const sub = rel.slice("/models/immersive/".length);
+    const immPath = resolve(immersiveDir, sub);
+    if (
+      immPath.startsWith(immersiveDir + sep) &&
+      existsSync(immPath) &&
+      statSync(immPath).isFile()
+    ) {
+      const st = statSync(immPath);
+      const etag = `"${st.size}-${Math.floor(st.mtimeMs)}"`;
+      if (req.headers["if-none-match"] === etag) {
+        res.writeHead(304, { ETag: etag, "Cache-Control": "no-cache" });
+        res.end();
+        return;
+      }
+      const ext = extname(immPath);
+      res.writeHead(200, {
+        "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+        "Cache-Control": "no-cache",
+        ETag: etag,
+      });
+      createReadStream(immPath).pipe(res);
+      return;
+    }
+  }
+
   const filePath = resolve(staticDir, "." + rel);
   if (
     !filePath.startsWith(staticDir + sep) &&
@@ -182,7 +254,7 @@ function serveStaticFile(req, res, staticDir, pathname) {
     headers["Cache-Control"] = "public, max-age=31536000, immutable";
   } else if (rel === "/" || rel === "/index.html" || rel === "/sw.js") {
     headers["Cache-Control"] = "no-cache";
-  } else if (rel.startsWith("/models/v1/")) {
+  } else if (rel.startsWith("/models/v1/") || rel.startsWith("/models/immersive/")) {
     headers["Cache-Control"] = "public, max-age=86400";
   }
   res.writeHead(200, headers);
@@ -286,6 +358,10 @@ export function createAppServer(overrides = {}) {
         announcements,
         landmarks,
       });
+    }
+
+    if (method === "GET" && path === "/api/offline-packs") {
+      return sendJson(res, 200, scanImmersivePacks(config.immersiveDir));
     }
 
     if (method === "POST" && path === "/api/public/account-deletion") {
@@ -597,6 +673,7 @@ export function createAppServer(overrides = {}) {
           }
         }
         const models = scanModelAreas(config.modelsDir);
+        const immersiveCatalog = scanImmersivePacks(config.immersiveDir);
         return sendJson(res, 200, {
           metrics: {
             usersTotal,
@@ -608,8 +685,10 @@ export function createAppServer(overrides = {}) {
             landmarksTotal,
             announcementsActive,
             modelsTotal: models.length,
+            immersivePacksTotal: immersiveCatalog.packs.length,
           },
           models,
+          immersivePacks: immersiveCatalog.packs,
           settings: store.getSettings(),
         });
       }
@@ -1069,7 +1148,10 @@ export function createAppServer(overrides = {}) {
       }
 
       if (method === "GET" && path === "/api/admin/models") {
-        return sendJson(res, 200, { models: scanModelAreas(config.modelsDir) });
+        return sendJson(res, 200, {
+          models: scanModelAreas(config.modelsDir),
+          immersivePacks: scanImmersivePacks(config.immersiveDir).packs,
+        });
       }
 
       if (method === "GET" && path === "/api/admin/audit-logs") {
@@ -1116,8 +1198,27 @@ export function createAppServer(overrides = {}) {
       }
       return;
     }
+    if (
+      config.immersiveDir &&
+      url.pathname.startsWith("/models/immersive/")
+    ) {
+      serveStaticFile(
+        req,
+        res,
+        config.staticDir || config.rootDir,
+        url.pathname,
+        config.immersiveDir,
+      );
+      return;
+    }
     if (config.staticDir) {
-      serveStaticFile(req, res, config.staticDir, url.pathname);
+      serveStaticFile(
+        req,
+        res,
+        config.staticDir,
+        url.pathname,
+        config.immersiveDir,
+      );
       return;
     }
     sendJson(res, 404, { error: "Not Found" });

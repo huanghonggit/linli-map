@@ -15,7 +15,9 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>邻里地图需要访问您的相册，仅用于在您主动为常去地点或社区地标添加门口实拍照片以方便认路时选取图片。</string>
 	<key>NSCameraUsageDescription</key>
-	<string>邻里地图需要访问相机，仅用于在您主动拍摄熟悉地点门口或路口照片以方便认路时使用。</string>
+	<string>邻里地图需要访问相机，用于 AR 实景路牌指路，或在您主动拍摄熟悉地点门口与路口实拍照片以方便认路时使用。</string>
+	<key>NSMotionUsageDescription</key>
+	<string>邻里地图需要访问设备方向传感器，以便在 VR/AR 实景认路模式下随您的转身方向自动转动视野与路标。</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

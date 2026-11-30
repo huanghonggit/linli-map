@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import {
   Map as MapIcon,
   Bookmark,
@@ -25,6 +25,10 @@ import {
   ShieldCheck,
   Megaphone,
   X,
+  Glasses,
+  Camera,
+  HardDrive,
+  Download,
 } from "lucide-react";
 import { ruiheCenter, ruiheLinkSettings, ruiheRanges } from "./modelAreas.js";
 import { featured, inRange, readIndex } from "./recognition/places.js";
@@ -39,6 +43,15 @@ import RoutePanel from "./RoutePanel.jsx";
 import { Modal, Setup, ConfirmPoint, PlaceList, Help, PrivacyPolicy } from "./dialogs.jsx";
 import AuthModal from "./auth/AuthModal.jsx";
 import AdminDashboard from "./admin/AdminDashboard.jsx";
+import OfflinePacksModal from "./offline/OfflinePacksModal.jsx";
+import {
+  fetchOfflineCatalog,
+  findPackForCenter,
+  getDownloadedPacks,
+} from "./offline/packManager.js";
+
+const VrWalkthrough = lazy(() => import("./immersive/VrWalkthrough.jsx"));
+const ArStreetGuide = lazy(() => import("./immersive/ArStreetGuide.jsx"));
 import {
   authLogout,
   authMe,
@@ -191,7 +204,15 @@ function Credits() {
         >
           报告问题
         </a>
-        。
+        。10 公里离线实景空间融合{" "}
+        <a
+          href="https://overturemaps.org/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Overture Maps Foundation
+        </a>
+        、OpenStreetMap、Esri World Imagery、GEDTM30 与 CNBH-10m 开源地理数据构建。
       </p>
       <h3>瑞和苑街面实拍</h3>
       <p>
@@ -289,14 +310,21 @@ export default function App() {
     [announcements, setAnnouncements] = useState([]),
     [dismissedAnn, setDismissedAnn] = useState(new Set()),
     [communityLandmarks, setCommunityLandmarks] = useState([]),
+    [offlinePacks, setOfflinePacks] = useState([]),
+    [downloadedPacks, setDownloadedPacks] = useState(() => getDownloadedPacks()),
+    [dismissedPackPrompt, setDismissedPackPrompt] = useState(false),
+    [vrSession, setVrSession] = useState(null),
+    [arSession, setArSession] = useState(null),
     timer = useRef(null),
     syncTimer = useRef(null),
     userRef = useRef(null),
     modalRef = useRef(null),
+    immersiveRef = useRef(false),
     mapRef = useRef(null),
     sideRef = useRef(null);
   userRef.current = user;
   modalRef.current = modal;
+  immersiveRef.current = Boolean(vrSession || arSession);
 
   function notify(msg) {
     setToast(msg);
@@ -383,6 +411,11 @@ export default function App() {
     (async () => {
       await hydrateClientState();
       void refreshPublicData();
+      fetchOfflineCatalog()
+        .then((cat) => {
+          if (active && Array.isArray(cat?.packs)) setOfflinePacks(cat.packs);
+        })
+        .catch(() => {});
       if (getToken()) {
         try {
           const data = await authMe();
@@ -404,6 +437,11 @@ export default function App() {
     })();
     const disposeNative = initNativeShell({
       onBackButton: () => {
+        if (immersiveRef.current) {
+          setVrSession(null);
+          setArSession(null);
+          return true;
+        }
         if (modalRef.current) {
           setModal(null);
           return true;
@@ -700,11 +738,58 @@ export default function App() {
   function close() {
     setModal(null);
   }
+  const activePack = useMemo(
+    () => findPackForCenter(offlinePacks, cfg.center),
+    [offlinePacks, cfg.center],
+  );
+  const activePackInstalled = Boolean(
+    activePack && downloadedPacks[activePack.id],
+  );
+  useEffect(() => {
+    setDismissedPackPrompt(false);
+  }, [activePack?.id]);
+
+  function openVr(packOverride = null, options = {}) {
+    const pack = packOverride || activePack || offlinePacks[0];
+    if (!pack) {
+      notify("暂未发现已构建的 10 公里离线实景空间包，请查看离线包中心。");
+      setModal({ kind: "offline-packs" });
+      return;
+    }
+    setModal(null);
+    setArSession(null);
+    const sameArea = meters(pack, cfg.center) <= (pack.radiusKm || 10) * 1000;
+    setVrSession({
+      pack,
+      initialGeo:
+        options.initialGeo ||
+        (sameArea ? cfg.center : { lon: pack.lon, lat: pack.lat }),
+      route: options.route !== undefined ? options.route : nav.phase !== "idle" ? nav.route : null,
+    });
+  }
+  function openAr(options = {}) {
+    setModal(null);
+    setVrSession(null);
+    setArSession({
+      pack: options.pack !== undefined ? options.pack : activePack || null,
+      center: options.center || nav.fix || cfg.center,
+      target:
+        options.target !== undefined
+          ? options.target
+          : nav.target || selected || null,
+    });
+  }
+  function openOfflinePacks() {
+    setVrSession(null);
+    setArSession(null);
+    setModal({ kind: "offline-packs" });
+  }
   const title =
     modal &&
     {
       auth: user ? "我的账号与云同步" : "登录 / 注册账号",
       admin: "管理员控制台",
+      "offline-packs": "10 公里离线实景空间包",
       privacy: "隐私政策与数据安全",
       saved: "我的常去地点",
       help: "使用帮助",
@@ -903,6 +988,50 @@ export default function App() {
             设置中心
           </button>
         </div>
+        {activePack && !activePackInstalled && !dismissedPackPrompt && (
+          <div
+            className="offline-banner"
+            role="region"
+            aria-label="10公里离线实景包下载选项"
+          >
+            <div className="offline-banner-copy">
+              <HardDrive size={19} />
+              <div>
+                <strong>
+                  已为您准备好「{activePack.name}」({activePack.totalMB} MB)
+                </strong>
+                <span>
+                  含 10 公里真实街道、红绿灯、斑马线与路口路牌，可由您决定是否下载到本机离线使用。
+                </span>
+              </div>
+            </div>
+            <div className="offline-banner-actions">
+              <button
+                type="button"
+                className="primary"
+                onClick={openOfflinePacks}
+              >
+                <Download size={16} />
+                下载离线包
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => openVr(activePack)}
+              >
+                <Glasses size={16} />
+                直接 VR 体验
+              </button>
+              <button
+                type="button"
+                className="text-btn"
+                onClick={() => setDismissedPackPrompt(true)}
+              >
+                暂不下载
+              </button>
+            </div>
+          </div>
+        )}
         <div className="workspace">
           <NeighborhoodMap
             ref={mapRef}
@@ -922,6 +1051,11 @@ export default function App() {
             route={nav.route}
             fix={nav.fix}
             notify={notify}
+            activePack={activePack}
+            activePackInstalled={activePackInstalled}
+            onEnterVr={() => openVr()}
+            onEnterAr={() => openAr()}
+            onOpenPacks={openOfflinePacks}
           />
           <div className="sidebar" ref={sideRef}>
             {nav.phase !== "idle" ? (
@@ -935,6 +1069,12 @@ export default function App() {
                 onEnd={() =>
                   nav.phase === "running" ? setModal({ kind: "end" }) : endNav()
                 }
+                onEnterVr={
+                  activePack
+                    ? () => openVr(activePack, { route: nav.route })
+                    : null
+                }
+                onEnterAr={() => openAr({ target: nav.target })}
               />
             ) : (
               <>
@@ -1054,9 +1194,30 @@ export default function App() {
           title={effectiveTitle}
           back={backup}
           close={close}
-          wide={effectiveModal.kind === "admin"}
+          wide={
+            effectiveModal.kind === "admin" ||
+            effectiveModal.kind === "offline-packs"
+          }
           closable={!(requireLogin && !user)}
         >
+          {effectiveModal.kind === "offline-packs" && (
+            <OfflinePacksModal
+              packs={offlinePacks}
+              activePackId={activePack?.id}
+              onEnterVr={(pack) => openVr(pack)}
+              onSwitchToPack={(pack) => {
+                applyCenter({
+                  id: `pack-${pack.id}`,
+                  name: pack.city,
+                  type: "point",
+                  lon: pack.lon,
+                  lat: pack.lat,
+                });
+              }}
+              onChanged={(fresh) => setDownloadedPacks(fresh)}
+              notify={notify}
+            />
+          )}
           {effectiveModal.kind === "auth" && (
             <AuthModal
               user={user}
@@ -1196,6 +1357,28 @@ export default function App() {
                 <Navigation size={20} />
                 去这里
               </button>
+              <div className="detail-actions">
+                {findPackForCenter(offlinePacks, modal.p) && (
+                  <button
+                    className="secondary"
+                    onClick={() =>
+                      openVr(findPackForCenter(offlinePacks, modal.p), {
+                        initialGeo: modal.p,
+                      })
+                    }
+                  >
+                    <Glasses size={17} />
+                    VR 看附近实景
+                  </button>
+                )}
+                <button
+                  className="secondary"
+                  onClick={() => openAr({ target: modal.p })}
+                >
+                  <Camera size={17} />
+                  AR 实景指路
+                </button>
+              </div>
               <div className="detail-actions">
                 <button
                   className="secondary"
@@ -1338,6 +1521,60 @@ export default function App() {
             </>
           )}
         </Modal>
+      )}
+      {vrSession && (
+        <Suspense
+          fallback={
+            <div className="vr-loading-mask" role="status">
+              <LoaderCircle size={32} className="spin" />
+              <strong>正在打开第一人称 VR 实景空间…</strong>
+            </div>
+          }
+        >
+          <VrWalkthrough
+            pack={vrSession.pack}
+            initialGeo={vrSession.initialGeo}
+            route={vrSession.route}
+            voice={cfg.voice}
+            onClose={() => setVrSession(null)}
+            onOpenAr={(geo) =>
+              openAr({
+                pack: vrSession.pack,
+                center: geo || vrSession.initialGeo,
+                target: nav.target || selected || null,
+              })
+            }
+            onOpenDownloads={openOfflinePacks}
+            notify={notify}
+          />
+        </Suspense>
+      )}
+      {arSession && (
+        <Suspense
+          fallback={
+            <div className="vr-loading-mask" role="status">
+              <LoaderCircle size={32} className="spin" />
+              <strong>正在打开 AR 实景认路…</strong>
+            </div>
+          }
+        >
+          <ArStreetGuide
+            pack={arSession.pack}
+            center={arSession.center}
+            target={arSession.target}
+            fallbackPlaces={pins}
+            onClose={() => setArSession(null)}
+            onOpenVr={
+              arSession.pack || activePack || offlinePacks[0]
+                ? (geo) =>
+                    openVr(arSession.pack || activePack || offlinePacks[0], {
+                      initialGeo: geo || arSession.center,
+                    })
+                : null
+            }
+            notify={notify}
+          />
+        </Suspense>
       )}
     </>
   );

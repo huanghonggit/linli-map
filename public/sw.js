@@ -1,6 +1,7 @@
 // Lightweight Service Worker: cache-first for immutable bundles & 3D model chunks, network-only for /api/*.
 const STATIC_CACHE = "linli-static-v2";
 const MODEL_CACHE = "linli-models-v2";
+const IMMERSIVE_PACK_CACHE = "linli-immersive-packs-v2";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -16,6 +17,7 @@ self.addEventListener("activate", (event) => {
               k.startsWith("linli-") &&
               k !== STATIC_CACHE &&
               k !== MODEL_CACHE &&
+              k !== IMMERSIVE_PACK_CACHE &&
               k !== "linli-sat-tiles-v2",
           )
           .map((k) => caches.delete(k)),
@@ -30,6 +32,18 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
+
+  // User-chosen 10 km offline packs: serve from user's downloaded pack cache when present, never force-cache silently.
+  if (url.pathname.startsWith("/models/immersive/")) {
+    event.respondWith(
+      caches.open(IMMERSIVE_PACK_CACHE).then(async (cache) => {
+        const hit = await cache.match(req);
+        if (hit) return hit;
+        return fetch(req);
+      }),
+    );
+    return;
+  }
 
   const isImmutable =
     url.pathname.startsWith("/assets/") ||

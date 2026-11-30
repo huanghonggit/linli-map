@@ -2904,3 +2904,742 @@ dialog.wide-dialog {
     height: 16px;
   }
 }
+
+/* === v2.2 10km Offline Spaces, VR Walkthrough & AR Street Guide === */
+.map-command-row {
+  flex-wrap: wrap;
+}
+.immersive-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: stretch;
+}
+.immersive-entry button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 11px;
+  min-height: 46px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  border: 1px solid #b9ccb9;
+  background: #f2f7f0;
+  color: #1f4c35;
+}
+.immersive-entry .vr-launch-btn {
+  background: #1f5c41;
+  color: #fff;
+  border-color: #1f5c41;
+}
+.immersive-entry .vr-launch-btn:hover {
+  background: #184a34;
+}
+.immersive-entry .ar-launch-btn {
+  background: #eef4fa;
+  color: #184673;
+  border-color: #b8cde3;
+}
+.immersive-entry .ar-launch-btn:hover {
+  background: #e1ecf8;
+}
+.immersive-entry .pack-launch-btn {
+  background: #fbf6e9;
+  color: #6b4715;
+  border-color: #dfd0ac;
+}
+.immersive-entry .pack-launch-btn.ready {
+  background: #e5f4ea;
+  color: #1c5b37;
+  border-color: #a9d1b6;
+}
+
+.offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid #c3d8c4;
+  background: linear-gradient(135deg, #f3f9f1 0%, #f9f6ea 100%);
+  color: #1f3c2c;
+}
+.offline-banner-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.offline-banner-copy svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #215b40;
+}
+.offline-banner-copy strong {
+  display: block;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+.offline-banner-copy span {
+  display: block;
+  font-size: 0.88rem;
+  color: #465d4f;
+  margin-top: 2px;
+  line-height: 1.45;
+}
+.offline-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.offline-banner-actions .primary,
+.offline-banner-actions .secondary {
+  min-height: 42px;
+  padding: 6px 12px;
+  font-size: 0.92rem;
+}
+
+.route-immersive-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.route-immersive-pair button {
+  min-height: 46px;
+  padding: 6px 8px;
+  font-size: 0.94rem;
+}
+
+/* Offline Packs Modal */
+.offline-packs-panel {
+  display: grid;
+  gap: 14px;
+}
+.offline-summary {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #edf5ea;
+  border: 1px solid #c9dcc5;
+  color: #204230;
+}
+.offline-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.98rem;
+}
+.offline-summary small {
+  color: #476051;
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+.pack-list {
+  display: grid;
+  gap: 12px;
+}
+.pack-card {
+  display: grid;
+  gap: 11px;
+  padding: 13px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fffefb;
+}
+.pack-card.current {
+  border-color: #2c6b4d;
+  box-shadow: 0 0 0 2px #2c6b4d22;
+}
+.pack-top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.pack-thumb {
+  width: 96px;
+  height: 96px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #2b3f33;
+  border: 1px solid #d5ded2;
+}
+.pack-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+.pack-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pack-title-row strong {
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+.pack-size-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eef3ea;
+  color: #294e3a;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.pack-stats {
+  margin: 0;
+  font-size: 0.89rem;
+  color: #43574a;
+  line-height: 1.5;
+}
+.pack-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pack-sources span {
+  font-size: 0.78rem;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: #f3f6ef;
+  border: 1px solid #dce4d8;
+  color: #4b5e52;
+}
+.pack-progress {
+  display: grid;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #f4f8f1;
+  border: 1px solid #d4e3d0;
+}
+.pack-progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #dde7da;
+  overflow: hidden;
+}
+.pack-progress-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #246747, #3e9368);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+.pack-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: #264835;
+}
+.pack-progress-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pack-progress-meta button {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 0.86rem;
+}
+.pack-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pack-actions button {
+  min-height: 44px;
+  padding: 7px 13px;
+  font-size: 0.94rem;
+}
+.pack-ready-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #e1f3e6;
+  color: #195b36;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+/* Fullscreen VR Walkthrough & AR Street Guide */
+.vr-overlay,
+.ar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: #0f1b16;
+  color: #fff;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.vr-canvas-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.vr-canvas-stage:active {
+  cursor: grabbing;
+}
+.vr-canvas-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.vr-stereo-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: #080d0b;
+  box-shadow: 0 0 12px #000;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.vr-topbar {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top, 10px));
+  left: max(10px, env(safe-area-inset-left, 10px));
+  right: max(10px, env(safe-area-inset-right, 10px));
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.vr-topbar > * {
+  pointer-events: auto;
+}
+.vr-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: min(460px, 100%);
+  padding: 8px 13px;
+  border-radius: 14px;
+  background: rgba(14, 29, 22, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+.vr-status-pill strong {
+  display: block;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+.vr-status-pill small {
+  display: block;
+  font-size: 0.82rem;
+  color: #cfe4d6;
+  margin-top: 2px;
+}
+.vr-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vr-pill-btn,
+.vr-offline-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #fff;
+  background: rgba(17, 34, 26, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+}
+.vr-pill-btn.accent {
+  background: #226a48;
+  border-color: #4aa77a;
+}
+.vr-pill-btn.close {
+  background: rgba(140, 38, 28, 0.9);
+  border-color: rgba(255, 195, 185, 0.35);
+}
+.vr-offline-badge {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+  background: rgba(31, 106, 67, 0.88);
+  border-color: rgba(154, 232, 188, 0.45);
+}
+
+.vr-poi-layer,
+.ar-markers-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+.vr-sign-chip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(20, 42, 32, 0.88);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  font-size: 0.88rem;
+  white-space: nowrap;
+  max-width: 240px;
+}
+.vr-sign-chip strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vr-sign-chip span {
+  font-size: 0.78rem;
+  color: #d6f3df;
+}
+.vr-sign-chip.sign {
+  background: #174990;
+  border-color: #ffffff;
+}
+.vr-sign-chip.hospital,
+.vr-sign-chip.pharmacy {
+  background: #9f2d24;
+}
+.vr-sign-chip.transit {
+  background: #1c5a8a;
+}
+.vr-sign-chip.market,
+.vr-sign-chip.food {
+  background: #8f5718;
+}
+.vr-sign-chip.park {
+  background: #23683b;
+}
+
+.vr-side-tools {
+  position: absolute;
+  right: max(10px, env(safe-area-inset-right, 10px));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9;
+  display: grid;
+  gap: 6px;
+  max-height: calc(100dvh - 200px);
+  overflow-y: auto;
+}
+.vr-side-tools button {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  min-width: 58px;
+  min-height: 48px;
+  padding: 5px 6px;
+  border-radius: 12px;
+  background: rgba(14, 29, 22, 0.84);
+  color: #f3f9f5;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.vr-side-tools button.active {
+  background: #226a48;
+  border-color: #82dfb0;
+}
+
+.vr-controls-dock,
+.ar-bottom-dock {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  z-index: 10;
+  width: min(560px, calc(100vw - 20px));
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(14, 28, 21, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+}
+.vr-dock-row {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr 1fr;
+  gap: 8px;
+}
+.vr-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 750;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.vr-nav-btn.primary-walk {
+  background: linear-gradient(180deg, #2b8558, #1d6442);
+  border-color: #79d8a5;
+}
+.vr-nav-btn.primary-walk.active {
+  background: linear-gradient(180deg, #c96827, #9e4b15);
+  border-color: #f7c496;
+}
+.vr-dock-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.vr-sub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 13px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.vr-sub-btn.route-sim,
+.vr-sub-btn.primary-ar {
+  background: #236d4b;
+  border-color: #77d4a3;
+}
+.vr-sub-btn.route-sim.active {
+  background: #b55b1e;
+  border-color: #f3c499;
+}
+
+.vr-loading-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 12050;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(14, 28, 21, 0.92);
+  color: #fff;
+}
+.vr-loading-mask strong {
+  font-size: 1.15rem;
+}
+.vr-loading-mask small {
+  color: #c7dfd0;
+  font-size: 0.92rem;
+}
+
+/* AR Camera & Simulated Horizon Overlay */
+.ar-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ar-simulated-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #1b3556 0%,
+    #4c7fb0 36%,
+    #9ec1dc 52%,
+    #47524a 52.5%,
+    #2f3732 100%
+  );
+}
+.ar-horizon-grid {
+  position: absolute;
+  inset: 52% 0 0 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 46px 34px;
+  transform: perspective(360px) rotateX(55deg);
+  transform-origin: top center;
+}
+.ar-sim-badge {
+  position: absolute;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 28, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e4f2e8;
+  font-size: 0.84rem;
+  text-align: center;
+}
+.ar-float-card {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 13px;
+  background: rgba(18, 41, 31, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.42);
+  max-width: 230px;
+}
+.ar-float-card.is-junction {
+  background: rgba(20, 68, 138, 0.92);
+}
+.ar-float-card.is-target {
+  background: rgba(189, 77, 26, 0.95);
+  border-color: #ffe28a;
+}
+.ar-card-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.95rem;
+}
+.ar-float-card small {
+  font-size: 0.8rem;
+  color: #dfece3;
+}
+.ar-arrow-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.ar-arrow-disc {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #236d4b;
+  border: 2px solid #86e3b1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.ar-arrow-disc.aligned {
+  background: #1f8a4c;
+  box-shadow: 0 0 18px rgba(103, 240, 161, 0.65);
+}
+.ar-arrow-box strong {
+  display: block;
+  font-size: 1rem;
+}
+.ar-arrow-box p {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: #d6eadc;
+}
+.ar-heading-slider {
+  display: grid;
+  gap: 4px;
+  font-size: 0.86rem;
+  color: #d6eadc;
+}
+.ar-heading-slider input {
+  width: 100%;
+  accent-color: #46b57c;
+}
+.ar-count-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: #cfe4d6;
+}
+
+@media (max-width: 540px) {
+  .immersive-entry {
+    width: 100%;
+  }
+  .immersive-entry button {
+    flex: 1 1 auto;
+    padding: 0 7px;
+    font-size: 0.86rem;
+    min-height: 44px;
+  }
+  .pack-top {
+    flex-direction: column;
+  }
+  .pack-thumb {
+    width: 100%;
+    height: 140px;
+  }
+  .vr-dock-row {
+    grid-template-columns: 1fr 1.45fr 1fr;
+    gap: 6px;
+  }
+  .vr-nav-btn {
+    min-height: 52px;
+    font-size: 0.9rem;
+    padding: 6px;
+  }
+  .vr-side-tools button {
+    min-width: 50px;
+    min-height: 48px;
+    font-size: 0.72rem;
+  }
+  .route-immersive-pair {
+    grid-template-columns: 1fr;
+  }
+}
