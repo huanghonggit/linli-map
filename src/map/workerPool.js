@@ -43,6 +43,7 @@ class MeshWorkerPool {
           positions: msg.positions,
           indices: msg.indices,
           limits: msg.limits,
+          bldgMeta: msg.bldgMeta,
         });
       } else {
         entry.reject(Error(msg.error || "建筑解析失败"));

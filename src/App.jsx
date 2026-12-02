@@ -46,9 +46,16 @@ import AdminDashboard from "./admin/AdminDashboard.jsx";
 import OfflinePacksModal from "./offline/OfflinePacksModal.jsx";
 import {
   fetchOfflineCatalog,
+  fetchPackResource,
   findPackForCenter,
   getDownloadedPacks,
 } from "./offline/packManager.js";
+import { gunzipBuffer } from "./map/meshDecoder.js";
+import {
+  applyCustomLabel,
+  loadCustomBuildingLabels,
+  saveCustomBuildingLabel,
+} from "./immersive/annotationUtils.js";
 
 const VrWalkthrough = lazy(() => import("./immersive/VrWalkthrough.jsx"));
 const ArStreetGuide = lazy(() => import("./immersive/ArStreetGuide.jsx"));
@@ -312,6 +319,8 @@ export default function App() {
     [communityLandmarks, setCommunityLandmarks] = useState([]),
     [offlinePacks, setOfflinePacks] = useState([]),
     [downloadedPacks, setDownloadedPacks] = useState(() => getDownloadedPacks()),
+    [packAnnotations, setPackAnnotations] = useState([]),
+    [customBuildingLabels, setCustomBuildingLabels] = useState(() => loadCustomBuildingLabels()),
     [dismissedPackPrompt, setDismissedPackPrompt] = useState(false),
     [vrSession, setVrSession] = useState(null),
     [arSession, setArSession] = useState(null),
@@ -402,7 +411,7 @@ export default function App() {
         setCommunityLandmarks(data.landmarks);
       }
     } catch {
-      /* offline or static-only mode works seamlessly without backend */
+      /* offline or static-only mode continues without backend */
     }
   }
 
@@ -517,7 +526,7 @@ export default function App() {
   const hasStreetGuide = meters(cfg.center, ruiheCenter) <= 10000;
   const [streetIndex, setStreetIndex] = useState(null),
     [streetError, setStreetError] = useState(false);
-  const accessStreetList = modal?.kind === "recognize-list";
+  const accessStreetList = modal?.kind === "recognize-list" || Boolean(vrSession);
   useEffect(() => {
     if (!hasStreetGuide || !accessStreetList || streetIndex) return;
     const controller = new AbortController();
@@ -747,7 +756,29 @@ export default function App() {
   );
   useEffect(() => {
     setDismissedPackPrompt(false);
+    if (!activePack?.id) {
+      setPackAnnotations([]);
+      return;
+    }
+    const ctl = new AbortController();
+    fetchPackResource(`/models/immersive/${activePack.id}/annotations.json.gz`, ctl.signal)
+      .then((r) => r.arrayBuffer())
+      .then((buf) => gunzipBuffer(buf))
+      .then((raw) => {
+        if (ctl.signal.aborted) return;
+        const parsed = JSON.parse(new TextDecoder().decode(raw));
+        if (Array.isArray(parsed)) setPackAnnotations(parsed);
+      })
+      .catch(() => {
+        if (!ctl.signal.aborted) setPackAnnotations([]);
+      });
+    return () => ctl.abort();
   }, [activePack?.id]);
+
+  const resolvedPackAnnotations = useMemo(() => {
+    if (!activePack?.id || !packAnnotations.length) return [];
+    return packAnnotations.map((a) => applyCustomLabel(activePack.id, a, customBuildingLabels));
+  }, [activePack?.id, packAnnotations, customBuildingLabels]);
 
   function openVr(packOverride = null, options = {}) {
     const pack = packOverride || activePack || offlinePacks[0];
@@ -765,8 +796,25 @@ export default function App() {
         options.initialGeo ||
         (sameArea ? cfg.center : { lon: pack.lon, lat: pack.lat }),
       route: options.route !== undefined ? options.route : nav.phase !== "idle" ? nav.route : null,
+      target:
+        options.target !== undefined
+          ? options.target
+          : nav.phase !== "idle"
+            ? nav.target
+            : selected || null,
+      autoNavigateTarget: options.autoNavigateTarget || null,
     });
   }
+  const autoVrRef = useRef(false);
+  useEffect(() => {
+    if (autoVrRef.current || !activePack) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("vr") === "1") {
+      autoVrRef.current = true;
+      openVr(activePack);
+    }
+  }, [activePack]);
+
   function openAr(options = {}) {
     setModal(null);
     setVrSession(null);
@@ -1053,6 +1101,8 @@ export default function App() {
             notify={notify}
             activePack={activePack}
             activePackInstalled={activePackInstalled}
+            packAnnotations={resolvedPackAnnotations}
+            suspended={Boolean(vrSession || arSession)}
             onEnterVr={() => openVr()}
             onEnterAr={() => openAr()}
             onOpenPacks={openOfflinePacks}
@@ -1348,16 +1398,64 @@ export default function App() {
               )}
               <p className="detail-meta">
                 <MapPin size={17} />
-                {types[modal.p.type]?.short || "地点"} · 距中心{" "}
+                {modal.p.label || types[modal.p.type]?.short || "地点"} · 距中心{" "}
                 {distanceText(meters(cfg.center, modal.p))}
                 {grid &&
                   ` · ${zoneName(areaFor(modal.p, cfg.center, cfg.radius * 1000))}区`}
               </p>
+              {modal.p.sub && !modal.p.sub.includes("点此标楼号") && (
+                <p className="detail-sub-info">
+                  {modal.p.type === "bus" ? `停靠公交：${modal.p.sub}` : modal.p.sub}
+                </p>
+              )}
+              {modal.p.editable && activePack?.id && (
+                <form
+                  className="detail-rename-form"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const val = new FormData(e.currentTarget).get("bname")?.toString() || "";
+                    const nextMap = saveCustomBuildingLabel(activePack.id, modal.p.id, val);
+                    setCustomBuildingLabels(nextMap);
+                    const updated = applyCustomLabel(activePack.id, modal.p, nextMap);
+                    setSelected(updated);
+                    setModal((m) => (m ? { ...m, p: updated } : m));
+                    notify(val.trim() ? `已将楼栋标为「${val.trim()}」` : "已恢复默认楼栋名称");
+                  }}
+                >
+                  <input
+                    name="bname"
+                    defaultValue={modal.p.name}
+                    placeholder="补充精确楼号，如：12号楼"
+                    maxLength={28}
+                  />
+                  <button type="submit" className="secondary">
+                    保存楼号
+                  </button>
+                </form>
+              )}
               <button className="primary wide" onClick={() => plan(modal.p)}>
                 <Navigation size={20} />
                 去这里
               </button>
               <div className="detail-actions">
+                {findPackForCenter(offlinePacks, modal.p) &&
+                  meters(cfg.center, modal.p) > 15 &&
+                  meters(cfg.center, modal.p) <= 6500 && (
+                    <button
+                      className="secondary"
+                      onClick={() =>
+                        openVr(findPackForCenter(offlinePacks, modal.p), {
+                          initialGeo: cfg.center,
+                          route: null,
+                          target: modal.p,
+                          autoNavigateTarget: modal.p,
+                        })
+                      }
+                    >
+                      <Glasses size={17} />
+                      VR 箭头带路
+                    </button>
+                  )}
                 {findPackForCenter(offlinePacks, modal.p) && (
                   <button
                     className="secondary"
@@ -1535,13 +1633,28 @@ export default function App() {
             pack={vrSession.pack}
             initialGeo={vrSession.initialGeo}
             route={vrSession.route}
+            target={vrSession.target}
+            autoNavigateTarget={vrSession.autoNavigateTarget}
+            homePlace={cfg.home}
+            savedPlaces={cfg.saved}
+            photoPlaces={[
+              ...(streetIndex || featured),
+              ...landmarks,
+              ...communityLandmarks,
+              ...cfg.saved,
+            ]}
+            extraPois={[
+              ...(cfg.home ? [cfg.home] : []),
+              ...cfg.saved,
+              ...pins,
+            ]}
             voice={cfg.voice}
             onClose={() => setVrSession(null)}
-            onOpenAr={(geo) =>
+            onOpenAr={(geo, vrTarget) =>
               openAr({
                 pack: vrSession.pack,
                 center: geo || vrSession.initialGeo,
-                target: nav.target || selected || null,
+                target: vrTarget || vrSession.target || nav.target || selected || null,
               })
             }
             onOpenDownloads={openOfflinePacks}

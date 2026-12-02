@@ -1,0 +1,460 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+<rect width="100%" height="100%" fill="#f4f6f8"/>
+<line x1="100.0" y1="0" x2="100.0" y2="1200" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="0" y1="100.0" x2="1200" y2="100.0" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="225.0" y1="0" x2="225.0" y2="1200" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="0" y1="225.0" x2="1200" y2="225.0" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="350.0" y1="0" x2="350.0" y2="1200" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="0" y1="350.0" x2="1200" y2="350.0" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="475.0" y1="0" x2="475.0" y2="1200" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="0" y1="475.0" x2="1200" y2="475.0" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="600.0" y1="0" x2="600.0" y2="1200" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="0" y1="600.0" x2="1200" y2="600.0" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="725.0" y1="0" x2="725.0" y2="1200" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="0" y1="725.0" x2="1200" y2="725.0" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="850.0" y1="0" x2="850.0" y2="1200" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="0" y1="850.0" x2="1200" y2="850.0" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="975.0" y1="0" x2="975.0" y2="1200" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="0" y1="975.0" x2="1200" y2="975.0" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="1100.0" y1="0" x2="1100.0" y2="1200" stroke="#e2e7ec" stroke-width="1"/>
+<line x1="0" y1="1100.0" x2="1200" y2="1100.0" stroke="#e2e7ec" stroke-width="1"/>
+<path d="M 55.6,1158.7 L 32.0,1076.5 L 38.7,1069.6 L 281.4,995.4 L 439.9,950.2 L 852.2,844.1 L 1122.8,798.1 L 1196.6,1200.0 L 1200.0,1200.0 L 1200.0,1066.2 L 1149.9,793.5 L 1200.0,780.0 L 1200.0,750.2 L 1144.0,764.3 L 1086.0,476.6 L 1123.6,434.9 L 1153.4,412.8 L 1182.4,402.9 L 1200.0,399.5 L 1200.0,371.6 L 1175.4,376.2 L 1140.4,388.1 L 1105.0,414.5 L 1056.7,468.0 L 1017.1,483.7 L 994.2,488.3 L 961.7,487.7 L 929.0,479.4 L 809.2,426.3 L 778.2,419.5 L 700.9,417.3 L 654.0,421.3 L 617.8,430.4 L 537.6,477.3 L 521.1,490.2 L 496.2,497.3 L 474.0,497.3 L 460.7,490.3 L 450.3,474.1 L 368.0,259.6 L 350.3,234.5 L 322.0,214.5 L 296.8,203.8 L 260.9,204.6 L 229.9,215.7 L 115.0,306.3 L 97.4,315.6 L 0.0,330.1 L 0.0,357.9 L 106.1,342.1 L 130.0,329.5 L 243.4,240.0 L 266.0,231.9 L 291.5,231.4 L 308.5,238.6 L 330.6,254.3 L 343.6,272.7 L 425.6,486.6 L 441.4,511.2 L 467.2,524.8 L 500.0,524.8 L 533.8,515.2 L 553.1,500.0 L 628.3,456.1 L 658.5,448.5 L 701.6,444.8 L 774.9,446.9 L 800.6,452.6 L 920.0,505.5 L 958.1,515.1 L 996.6,515.9 L 1024.9,510.2 L 1061.8,495.6 L 1116.7,768.0 L 975.0,787.2 L 892.6,802.3 L 686.0,851.1 L 283.3,961.7 L 33.4,1037.2 L 21.8,1037.2 L 0.0,990.8 L 0.0,1131.3 L 12.9,1189.9 L 12.7,1200.0 L 60.6,1200.0 L 54.5,1174.7 Z M 23.9,1045.4 L 23.8,1045.4 L 21.8,1037.2 Z" fill="#7fd0f0" fill-rule="evenodd" stroke="#53b3db" stroke-width="1.2"/>
+<path d="M 30.9,798.9 L 54.9,796.6 L 86.0,779.9 L 128.9,785.5 L 141.1,781.6 L 190.1,746.0 L 248.0,742.6 L 291.4,719.8 L 334.8,714.8 L 368.2,718.2 L 412.7,698.7 L 437.2,702.0 L 451.1,694.8 L 456.1,684.8 L 455.0,675.3 L 450.5,672.0 L 412.1,665.3 L 402.1,667.5 L 384.9,683.7 L 372.1,690.3 L 328.7,685.3 L 260.8,710.4 L 199.0,715.4 L 187.9,718.7 L 141.7,751.6 L 123.9,758.2 L 71.0,752.7 L 38.7,755.4 L 23.1,762.1 L 5.9,774.4 L 0.0,779.8 L 0.0,822.3 Z" fill="#7fd0f0" fill-rule="evenodd" stroke="#53b3db" stroke-width="1.2"/>
+<polyline points="594.8,483.2 610.7,593.2" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="594.8,483.2 610.7,593.2" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="62.4,543.8 57.7,431.4 47.9,401.9 37.6,384.4 16.9,361.6" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="62.4,543.8 57.7,431.4 47.9,401.9 37.6,384.4 16.9,361.6" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="16.9,361.6 -15.6,324.8" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="16.9,361.6 -15.6,324.8" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="286.4,388.7 280.2,408.6 261.1,449.6 247.7,469.8 226.5,489.3 204.0,504.0 181.0,522.6 167.0,531.9 145.6,540.9 62.4,543.8" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="286.4,388.7 280.2,408.6 261.1,449.6 247.7,469.8 226.5,489.3 204.0,504.0 181.0,522.6 167.0,531.9 145.6,540.9 62.4,543.8" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="565.0,249.7 406.0,274.1" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="565.0,249.7 406.0,274.1" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="588.2,433.9 594.8,483.2" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="588.2,433.9 594.8,483.2" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="472.4,-447.1 499.3,-249.9 535.1,44.8 565.0,249.7" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="472.4,-447.1 499.3,-249.9 535.1,44.8 565.0,249.7" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="382.6,283.3 351.4,307.0" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="382.6,283.3 351.4,307.0" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="232.1,-88.0 240.4,-46.4 249.3,-24.4 338.7,93.6 388.7,155.3 402.9,178.7 409.0,199.5 411.3,222.1 406.0,274.1" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="232.1,-88.0 240.4,-46.4 249.3,-24.4 338.7,93.6 388.7,155.3 402.9,178.7 409.0,199.5 411.3,222.1 406.0,274.1" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="679.6,1150.9 679.6,1190.5 638.4,1389.0 567.7,1697.2" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="679.6,1150.9 679.6,1190.5 638.4,1389.0 567.7,1697.2" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="679.6,1150.9 538.7,1158.9 335.7,1167.5 297.3,1173.9 264.1,1195.7 243.6,1218.7 163.1,1397.5" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="679.6,1150.9 538.7,1158.9 335.7,1167.5 297.3,1173.9 264.1,1195.7 243.6,1218.7 163.1,1397.5" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="145.6,540.9 168.1,650.2" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="145.6,540.9 168.1,650.2" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="12.1,695.5 168.1,650.2 473.8,572.7" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="12.1,695.5 168.1,650.2 473.8,572.7" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="12.1,695.5 -52.8,706.4 -59.8,702.5 -64.9,693.5 -74.1,628.4 106.9,614.8 158.9,608.8" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="12.1,695.5 -52.8,706.4 -59.8,702.5 -64.9,693.5 -74.1,628.4 106.9,614.8 158.9,608.8" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-74.1,628.4 -78.4,622.7 -86.9,576.3 -86.0,569.0 -77.7,563.0 149.3,559.4 161.5,563.6 269.9,482.2 280.5,467.0 313.8,464.9 345.8,467.5 375.8,474.2 394.8,484.8 411.6,501.2 457.2,550.6 473.8,572.7 517.2,562.2" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-74.1,628.4 -78.4,622.7 -86.9,576.3 -86.0,569.0 -77.7,563.0 149.3,559.4 161.5,563.6 269.9,482.2 280.5,467.0 313.8,464.9 345.8,467.5 375.8,474.2 394.8,484.8 411.6,501.2 457.2,550.6 473.8,572.7 517.2,562.2" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="594.0,603.8 581.3,617.6 585.1,656.7" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="594.0,603.8 581.3,617.6 585.1,656.7" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="21.3,-99.8 25.2,5.3 25.2,16.4 21.8,21.7 -49.4,8.7 -43.1,-45.6 -49.9,-80.0 -48.4,-85.8 -41.7,-88.7 21.3,-99.8" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="21.3,-99.8 25.2,5.3 25.2,16.4 21.8,21.7 -49.4,8.7 -43.1,-45.6 -49.9,-80.0 -48.4,-85.8 -41.7,-88.7 21.3,-99.8" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="110.9,-79.2 32.6,-76.8 35.8,16.9 33.6,26.1 28.8,31.7 10.6,42.8 -8.2,66.8 -20.2,134.9" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="110.9,-79.2 32.6,-76.8 35.8,16.9 33.6,26.1 28.8,31.7 10.6,42.8 -8.2,66.8 -20.2,134.9" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-96.0,119.9 -20.2,134.9 -9.8,138.5 -4.7,144.3 0.9,171.5 4.3,176.1 14.9,215.8 18.1,238.9 15.7,247.8 15.9,254.6 21.2,288.7" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-96.0,119.9 -20.2,134.9 -9.8,138.5 -4.7,144.3 0.9,171.5 4.3,176.1 14.9,215.8 18.1,238.9 15.7,247.8 15.9,254.6 21.2,288.7" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="176.5,-81.0 184.9,67.2 241.9,155.4" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="176.5,-81.0 184.9,67.2 241.9,155.4" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="11.3,204.7 70.5,197.7 112.8,184.8 128.6,183.7 155.6,175.4 221.3,170.9 227.2,168.4 241.9,155.4" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="11.3,204.7 70.5,197.7 112.8,184.8 128.6,183.7 155.6,175.4 221.3,170.9 227.2,168.4 241.9,155.4" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-4.4,292.0 80.8,280.0 91.1,275.6 122.0,254.1" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-4.4,292.0 80.8,280.0 91.1,275.6 122.0,254.1" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="241.9,155.4 338.7,93.6" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="241.9,155.4 338.7,93.6" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="177.6,173.9 179.9,206.7 178.0,210.6 151.0,220.0" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="177.6,173.9 179.9,206.7 178.0,210.6 151.0,220.0" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="284.1,128.4 305.2,161.3" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="284.1,128.4 305.2,161.3" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="282.6,176.6 337.7,139.3" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="282.6,176.6 337.7,139.3" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="316.0,154.0 336.0,184.4" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="316.0,154.0 336.0,184.4" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="320.5,195.0 368.9,164.1" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="320.5,195.0 368.9,164.1" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="98.5,83.0 127.2,73.0 184.9,67.2 256.7,22.9" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="98.5,83.0 127.2,73.0 184.9,67.2 256.7,22.9" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="110.9,117.8 134.3,109.2 207.4,102.1" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="110.9,117.8 134.3,109.2 207.4,102.1" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="124.7,149.1 147.7,142.4 229.0,135.4" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="124.7,149.1 147.7,142.4 229.0,135.4" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="224.2,128.0 299.2,79.8" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="224.2,128.0 299.2,79.8" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="578.0,247.6 701.9,235.8 1166.1,174.7" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="578.0,247.6 701.9,235.8 1166.1,174.7" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1152.1,374.2 1150.5,423.0" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1152.1,374.2 1150.5,423.0" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1150.5,423.0 1153.7,469.1 1202.3,744.7" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1150.5,423.0 1153.7,469.1 1202.3,744.7" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1112.6,1493.9 1086.2,1422.0 1082.3,1370.8 1110.7,1244.1 1101.9,1134.4" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1112.6,1493.9 1086.2,1422.0 1082.3,1370.8 1110.7,1244.1 1101.9,1134.4" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="348.8,309.0 339.8,284.7 329.4,266.0 321.4,256.8 309.5,247.9 296.9,243.3 286.8,240.9 273.6,240.6 243.9,250.4 213.3,271.2 158.2,315.0 138.6,329.1 123.6,337.3 106.7,344.7 16.9,361.6" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="348.8,309.0 339.8,284.7 329.4,266.0 321.4,256.8 309.5,247.9 296.9,243.3 286.8,240.9 273.6,240.6 243.9,250.4 213.3,271.2 158.2,315.0 138.6,329.1 123.6,337.3 106.7,344.7 16.9,361.6" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="297.6,357.0 279.0,342.7" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="297.6,357.0 279.0,342.7" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="279.0,342.7 298.3,313.4 300.8,297.5 299.6,280.7 297.1,279.5 243.8,282.9 231.6,292.6 216.7,317.8 193.3,333.4 132.5,368.6 81.5,387.9 77.4,392.3 79.6,432.2 84.3,473.0 88.3,480.1 94.9,483.2 110.4,485.4 153.7,485.4 200.2,477.6 228.5,466.7 238.5,458.0 246.6,442.4 252.5,424.1 257.5,405.7 259.1,373.9 262.2,358.6 266.8,349.3 279.0,342.7" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="279.0,342.7 298.3,313.4 300.8,297.5 299.6,280.7 297.1,279.5 243.8,282.9 231.6,292.6 216.7,317.8 193.3,333.4 132.5,368.6 81.5,387.9 77.4,392.3 79.6,432.2 84.3,473.0 88.3,480.1 94.9,483.2 110.4,485.4 153.7,485.4 200.2,477.6 228.5,466.7 238.5,458.0 246.6,442.4 252.5,424.1 257.5,405.7 259.1,373.9 262.2,358.6 266.8,349.3 279.0,342.7" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-29.2,493.7 -34.4,490.5 -83.5,490.9 -94.1,489.3 -101.7,483.4 -108.4,473.5 -119.5,422.4 -114.7,412.9 -53.8,400.3 -34.8,398.7 -14.6,404.2 7.2,414.1 25.0,424.4 36.1,435.5 42.0,466.8 39.3,481.4 32.9,488.6 15.9,492.9 -7.9,490.1 -29.2,493.7" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-29.2,493.7 -34.4,490.5 -83.5,490.9 -94.1,489.3 -101.7,483.4 -108.4,473.5 -119.5,422.4 -114.7,412.9 -53.8,400.3 -34.8,398.7 -14.6,404.2 7.2,414.1 25.0,424.4 36.1,435.5 42.0,466.8 39.3,481.4 32.9,488.6 15.9,492.9 -7.9,490.1 -29.2,493.7" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="659.9,-76.4 701.9,235.8" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="659.9,-76.4 701.9,235.8" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1101.9,1134.4 679.6,1150.9" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1101.9,1134.4 679.6,1150.9" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1229.5,1129.8 1166.8,1132.0" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1229.5,1129.8 1166.8,1132.0" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="628.9,689.2 650.6,848.4" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="628.9,689.2 650.6,848.4" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="650.6,848.4 656.6,892.7" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="650.6,848.4 656.6,892.7" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="658.1,906.5 912.0,855.2 1065.6,827.3 1117.4,819.7" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="658.1,906.5 912.0,855.2 1065.6,827.3 1117.4,819.7" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1117.4,819.7 1157.3,813.8" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1117.4,819.7 1157.3,813.8" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1157.3,813.8 1438.4,768.4" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1157.3,813.8 1438.4,768.4" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="2127.9,523.9 1745.1,537.1 1556.1,556.5 1495.1,569.1 1188.5,611.4" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="2127.9,523.9 1745.1,537.1 1556.1,556.5 1495.1,569.1 1188.5,611.4" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="628.9,689.2 623.1,602.6" fill="none" stroke="#cbd3dc" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="628.9,689.2 623.1,602.6" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="599.3,422.6 578.0,247.6" fill="none" stroke="#cbd3dc" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="599.3,422.6 578.0,247.6" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="608.0,483.2 599.3,422.6" fill="none" stroke="#cbd3dc" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="608.0,483.2 599.3,422.6" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="578.0,247.6 562.0,128.8 540.0,-67.8" fill="none" stroke="#cbd3dc" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="578.0,247.6 562.0,128.8 540.0,-67.8" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="623.1,602.6 608.0,483.2" fill="none" stroke="#cbd3dc" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="623.1,602.6 608.0,483.2" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="610.7,593.2 600.0,600.0" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="610.7,593.2 600.0,600.0" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="600.0,600.0 594.0,603.8 601.2,656.0" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="600.0,600.0 594.0,603.8 601.2,656.0" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="610.7,593.2 615.0,625.4" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="610.7,593.2 615.0,625.4" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="565.0,249.7 588.2,433.9" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="565.0,249.7 588.2,433.9" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="578.0,247.6 565.0,249.7" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="578.0,247.6 565.0,249.7" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="62.4,543.8 -31.6,542.0 -117.5,536.2 -131.8,537.8" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="62.4,543.8 -31.6,542.0 -117.5,536.2 -131.8,537.8" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="615.0,625.4 628.9,689.2" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="615.0,625.4 628.9,689.2" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="656.6,892.7 677.0,1076.8 679.6,1150.9" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="656.6,892.7 677.0,1076.8 679.6,1150.9" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1166.8,1132.0 1101.9,1134.4" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1166.8,1132.0 1101.9,1134.4" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1161.0,418.1 1163.2,367.6" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1161.0,418.1 1163.2,367.6" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1213.1,742.0 1168.0,500.5 1162.3,455.1 1161.0,418.1" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1213.1,742.0 1168.0,500.5 1162.3,455.1 1161.0,418.1" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="406.0,274.1 382.6,283.3" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="406.0,274.1 382.6,283.3" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="351.4,307.0 307.6,341.5 299.6,352.9 294.1,364.3 286.4,388.7" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="351.4,307.0 307.6,341.5 299.6,352.9 294.1,364.3 286.4,388.7" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="605.4,687.5 628.9,689.2" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="605.4,687.5 628.9,689.2" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1163.2,367.6 1179.6,173.0" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1163.2,367.6 1179.6,173.0" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="585.1,656.7 586.2,669.2 601.5,686.8 605.4,687.5" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="585.1,656.7 586.2,669.2 601.5,686.8 605.4,687.5" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="601.2,656.0 605.4,687.5" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="601.2,656.0 605.4,687.5" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1166.1,174.7 1179.6,173.0" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1166.1,174.7 1179.6,173.0" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1166.1,174.7 1152.1,374.2" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1166.1,174.7 1152.1,374.2" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1179.6,173.0 1200.5,-119.5" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1179.6,173.0 1200.5,-119.5" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1179.6,173.0 1383.1,148.5 1460.2,155.5" fill="none" stroke="#cbd3dc" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1179.6,173.0 1383.1,148.5 1460.2,155.5" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1190.2,-118.4 1166.1,174.7" fill="none" stroke="#cbd3dc" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1190.2,-118.4 1166.1,174.7" fill="none" stroke="#ffffff" stroke-width="11.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="182.5,25.5 118.2,27.0 80.4,39.8" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="182.5,25.5 118.2,27.0 80.4,39.8" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="10.6,42.8 -60.1,27.5" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="10.6,42.8 -60.1,27.5" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="0.9,171.5 -19.9,173.5 -90.6,158.1" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="0.9,171.5 -19.9,173.5 -90.6,158.1" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="11.3,204.7 -24.5,208.8 -85.1,194.1" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="11.3,204.7 -24.5,208.8 -85.1,194.1" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="104.4,223.8 76.1,231.7 18.1,238.9" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="104.4,223.8 76.1,231.7 18.1,238.9" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="60.1,44.2 26.2,56.4 -6.3,64.1" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="60.1,44.2 26.2,56.4 -6.3,64.1" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="71.3,79.6 38.3,93.6 -14.2,101.0" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="71.3,79.6 38.3,93.6 -14.2,101.0" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="18.1,238.9 -45.8,246.5" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="18.1,238.9 -45.8,246.5" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="90.9,152.0 60.4,163.8 0.9,171.5" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="90.9,152.0 60.4,163.8 0.9,171.5" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="221.8,-0.7 182.5,25.5" fill="none" stroke="#cbd3dc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="221.8,-0.7 182.5,25.5" fill="none" stroke="#eef1f4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="110.9,-79.2 114.4,19.1 71.7,24.1 70.0,39.9 118.2,184.5 124.1,206.6" fill="none" stroke="#cbd3dc" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="110.9,-79.2 114.4,19.1 71.7,24.1 70.0,39.9 118.2,184.5 124.1,206.6" fill="none" stroke="#eef1f4" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="90.9,152.0 106.3,149.0 124.7,149.1" fill="none" stroke="#cbd3dc" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="90.9,152.0 106.3,149.0 124.7,149.1" fill="none" stroke="#eef1f4" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="110.9,117.8 96.1,117.6" fill="none" stroke="#cbd3dc" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="110.9,117.8 96.1,117.6" fill="none" stroke="#eef1f4" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="71.3,79.6 98.5,83.0" fill="none" stroke="#cbd3dc" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="71.3,79.6 98.5,83.0" fill="none" stroke="#eef1f4" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="60.1,44.2 70.0,39.9 80.4,39.8" fill="none" stroke="#cbd3dc" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="60.1,44.2 70.0,39.9 80.4,39.8" fill="none" stroke="#eef1f4" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-4.7,144.3 26.5,139.8 96.1,117.6" fill="none" stroke="#cbd3dc" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-4.7,144.3 26.5,139.8 96.1,117.6" fill="none" stroke="#eef1f4" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="26.5,139.8 34.2,167.2" fill="none" stroke="#cbd3dc" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="26.5,139.8 34.2,167.2" fill="none" stroke="#eef1f4" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1312.8,1835.4 1256.2,1512.4 1185.8,1131.4" fill="none" stroke="#cbd3dc" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1312.8,1835.4 1256.2,1512.4 1185.8,1131.4" fill="none" stroke="#eef1f4" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="83.4,647.9 29.7,656.5 27.9,636.6 82.1,629.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="55.8" y="642.3" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">20号楼 (6F)</text>
+<polygon points="56.2,576.5 56.0,593.2 -4.1,596.8 -4.1,580.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="26.0" y="586.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">4号楼 (6F)</text>
+<polygon points="124.6,573.4 124.4,590.0 72.2,593.2 72.9,576.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="98.5" y="583.2" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">6号楼 (6F)</text>
+<polygon points="321.5,389.9 325.4,372.0 319.6,370.4 322.1,355.8 329.5,357.4 333.4,355.4 330.2,346.8 351.6,330.1 365.0,372.4 362.5,376.8 358.0,379.0 340.4,375.5 336.2,394.1 375.6,401.1 373.4,411.0 377.9,412.0 375.9,422.5 299.9,405.5 304.9,385.8" fill="#d8e8f8" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="353.2" y="376.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">浦东新区瓦屑幼儿园瑞和部 (8F)</text>
+<polygon points="173.5,200.0 140.8,213.1 135.4,199.8 168.5,186.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="161.5" y="193.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">33幢121-122号 (6F)</text>
+<polygon points="383.9,183.0 338.5,210.6 330.2,198.0 374.5,169.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="356.6" y="190.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">40幢137-139号 (6F)</text>
+<polygon points="363.0,152.8 333.9,171.4 326.0,159.1 355.2,140.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="344.5" y="155.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">39幢135-136号 (6F)</text>
+<polygon points="324.6,177.8 295.8,196.4 287.4,183.6 316.6,164.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="306.0" y="180.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">38幢133-134号 (6F)</text>
+<polygon points="293.2,155.3 247.9,184.6 239.7,172.8 285.8,142.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="266.5" y="164.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">35幢126-128号 (6F)</text>
+<polygon points="330.0,132.0 302.6,149.9 294.6,137.4 322.1,119.1" fill="#fde8d7" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="312.2" y="134.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">36幢129-130号 (6F)</text>
+<polygon points="345.8,128.3 339.4,132.5 336.1,132.8 325.9,116.2 334.4,111.0" fill="#fde8d7" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="222.5,165.3 170.7,168.9 169.4,153.8 221.1,150.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="196.0" y="159.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">31幢113-115号 (6F)</text>
+<polygon points="158.2,165.8 125.4,177.8 119.9,162.4 151.9,150.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="139.0" y="164.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">30幢111-112号 (6F)</text>
+<polygon points="187.2,233.3 155.0,246.0 149.6,231.9 182.2,219.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="168.5" y="232.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">37幢131-132号 (6F)</text>
+<polygon points="237.9,200.1 184.7,204.5 183.9,189.5 236.7,185.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="210.9" y="194.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">34幢123-125号 (6F)</text>
+<polygon points="295.6,67.0 252.9,95.4 244.5,82.6 286.7,55.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="270.2" y="74.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">29幢108-110号 (6F)</text>
+<polygon points="313.2,93.1 243.6,141.8 236.2,130.0 306.1,82.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="275.1" y="111.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">32幢116-120号 (6F)</text>
+<polygon points="206.9,115.9 207.5,129.6 154.1,133.1 154.1,118.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="180.6" y="124.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">28幢105-107号 (6F)</text>
+<polygon points="143.5,131.2 109.0,144.0 104.2,130.3 138.1,117.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="123.9" y="130.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">27幢103-104号 (6F)</text>
+<polygon points="181.6,81.0 182.5,94.8 131.1,98.9 98.9,109.0 94.7,95.6 128.2,85.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="136.9" y="95.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">25幢93-97号 (6F)</text>
+<polygon points="270.9,38.8 201.1,86.8 192.8,73.4 262.1,26.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="232.1" y="56.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">26幢98-102号 (6F)</text>
+<polygon points="242.9,15.6 194.1,47.1 186.5,34.6 234.9,3.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="214.7" y="25.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">24幢90-92号 (6F)</text>
+<polygon points="306.0,268.0 297.1,268.3 297.6,272.6 280.8,272.4 280.5,268.3 270.8,268.3 271.2,272.9 256.0,273.1 255.5,268.3 244.8,268.8 244.1,255.5 305.7,255.3" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="275.1" y="261.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">16-17号 (6F)</text>
+<polygon points="229.5,321.9 229.7,318.8 241.9,318.8 242.1,321.5 259.0,321.2 258.6,318.8 272.4,319.0 272.6,321.6 276.7,321.6 278.1,332.6 270.8,332.9 271.0,336.5 259.5,336.2 259.5,332.6 245.2,332.6 245.2,336.2 233.4,336.0 233.1,332.6 226.0,331.9 226.0,321.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="251.6" y="326.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">14号 (6F)</text>
+<polygon points="201.0,315.8 193.9,319.9 195.4,322.4 157.6,344.4 155.8,341.2 147.0,346.4 139.7,334.0 193.5,302.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="167.6" y="328.2" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">12号 (6F)</text>
+<polygon points="192.8,390.3 192.9,387.2 205.1,387.2 205.4,389.9 222.2,389.6 221.7,387.2 235.6,387.5 235.9,390.0 239.9,390.0 241.4,401.0 233.9,401.2 234.1,404.9 222.7,404.6 222.7,401.0 208.4,401.0 208.4,404.6 196.5,404.4 196.2,401.0 189.1,400.4 189.1,389.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="92.6,432.5 104.6,431.1 104.9,433.4 124.9,431.0 124.6,429.5 132.0,428.6 132.4,431.0 143.2,429.8 144.6,441.6 138.4,442.4 138.9,445.9 123.2,447.6 122.9,444.4 110.9,445.9 111.1,449.0 93.0,451.1 92.8,448.9 85.6,449.8 83.9,435.5 92.9,434.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="114.2" y="438.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">5-6号 (6F)</text>
+<polygon points="102.6,498.5 114.7,498.4 114.7,500.6 134.9,500.3 134.9,498.8 142.2,498.6 142.4,501.1 153.2,500.9 153.4,512.9 147.2,513.0 147.2,516.5 131.6,516.8 131.5,513.5 119.4,513.6 119.5,516.9 101.1,517.1 101.1,514.8 93.9,514.9 93.7,500.6 102.7,500.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="173.8,445.1 185.8,445.0 185.8,447.1 206.0,447.0 205.9,445.4 213.4,445.4 213.4,447.8 224.4,447.6 224.4,459.6 218.2,459.6 218.2,463.2 202.6,463.4 202.5,460.1 190.4,460.3 190.4,463.5 172.1,463.6 172.1,461.4 164.9,461.4 164.7,447.1 173.8,447.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="194.6" y="453.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">3-4号 (6F)</text>
+<polygon points="32.1,473.5 26.2,473.6 26.2,477.0 8.2,477.1 8.2,473.5 1.2,473.5 1.1,460.1 32.1,460.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="28.1,522.0 2.9,522.0 2.4,504.5 28.4,504.8" fill="#d8e8f8" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="15.5" y="513.4" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">瑞浦嘉苑社区居民委员会 (10F)</text>
+<polygon points="109.0,369.6 51.4,384.9 48.6,373.5 104.9,358.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="78.6" y="371.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">7-9号 (6F)</text>
+<polygon points="123.1,-0.4 171.1,-0.9 171.5,2.4 173.0,2.4 173.1,13.6 159.8,15.0 159.4,13.4 152.5,13.5 152.6,15.3 142.1,15.1 141.8,12.9 135.1,13.0 135.2,15.5 125.5,15.4 125.5,13.3 121.2,13.0 120.6,3.4 123.4,3.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="147.0" y="8.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">8幢24-26号 (6F)</text>
+<polygon points="47.5,3.4 47.5,0.4 56.1,0.4 56.1,3.9 58.9,3.9 58.9,0.5 73.5,0.5 73.5,3.0 75.5,3.0 75.5,0.3 91.5,0.3 91.5,2.9 93.6,2.9 93.6,0.1 108.0,0.1 108.0,3.0 110.2,3.0 110.2,14.9 106.7,14.9 106.7,16.2 96.2,16.2 96.2,14.4 89.9,14.4 89.9,16.4 78.5,16.4 78.5,15.1 61.2,16.2 61.2,14.3 53.6,14.3 53.6,16.4 39.7,15.5 39.7,3.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="75.0" y="9.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">7幢20-23号 (6F)</text>
+<polygon points="-5.1,299.0 43.2,293.4 44.9,307.8 -6.1,313.5 -6.9,304.0 -4.8,304.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="19.6" y="301.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">21幢77-79号 (6F)</text>
+<polygon points="22.2,249.6 70.0,245.0 106.2,230.3 111.1,244.9 75.4,258.4 22.0,264.6 20.2,256.6 23.2,256.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="75.4" y="247.2" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">20幢72-76号 (5F)</text>
+<polygon points="115.9,266.4 122.7,278.9 95.9,295.8 60.5,305.1 56.5,290.9 90.4,282.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="91.9" y="286.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">22幢80-84号 (6F)</text>
+<polygon points="28.0,210.3 69.0,206.1 71.4,209.0 72.6,205.1 104.9,193.4 110.2,208.2 74.4,221.5 25.4,227.0 23.0,214.4 28.4,213.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="70.4" y="209.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">18幢64-68号 (5F)</text>
+<polygon points="19.0,176.0 62.1,169.8 65.2,172.2 66.6,168.6 95.8,156.1 101.7,169.8 67.9,183.4 12.4,191.1 10.7,178.8 18.9,178.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="61.4" y="174.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">16幢54-58号 (5F)</text>
+<polygon points="-4.4,106.8 38.4,101.8 72.6,88.8 78.4,103.5 42.2,117.1 -11.4,122.3 -13.0,109.9 -4.3,108.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="41.9" y="105.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">13幢40-44号 (6F)</text>
+<polygon points="5.5,67.9 30.4,65.4 64.4,55.4 68.7,69.4 34.1,79.4 0.5,83.1 0.4,77.6 -3.0,77.9 -3.4,70.6 5.7,70.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="37.0" y="68.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">11幢33-36号 (6F)</text>
+<polygon points="160.1,40.4 160.2,41.9 171.0,41.5 171.5,48.4 169.9,48.5 171.2,55.3 119.2,59.6 87.4,70.8 82.4,55.6 119.0,43.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="125.7" y="55.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">23幢85-89号 (6F)</text>
+<polygon points="155.4,575.5 162.9,573.8 162.0,569.8 171.0,567.6 171.9,571.6 192.0,566.9 191.1,563.1 199.0,561.2 199.7,564.4 211.3,561.6 214.6,575.9 180.7,583.9 180.1,581.1 173.8,582.6 174.6,586.0 166.9,587.9 166.0,584.3 156.2,586.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="217.2,534.9 224.9,533.1 224.0,529.3 233.0,527.1 233.9,531.1 254.0,526.4 253.1,522.5 261.0,520.6 261.8,523.9 273.2,521.1 276.6,535.3 242.7,543.2 242.1,540.6 235.7,542.1 236.6,545.4 228.8,547.2 228.0,543.8 218.2,546.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="248.8" y="534.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">9号楼 (6F)</text>
+<polygon points="280.2,575.0 287.9,573.1 286.9,569.2 295.9,567.1 296.9,571.1 316.9,566.4 316.0,562.6 323.9,560.8 324.6,563.9 336.1,561.1 339.5,575.3 305.7,583.4 305.1,580.6 298.8,582.1 299.5,585.5 291.8,587.4 290.9,583.8 281.1,586.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="311.6" y="574.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">17号楼 (6F)</text>
+<polygon points="337.1,507.5 344.6,505.8 343.8,501.8 352.8,499.6 353.6,503.6 373.8,498.9 372.9,495.1 380.8,493.3 381.5,496.4 393.0,493.6 396.4,507.9 362.5,515.9 361.9,513.1 355.5,514.6 356.4,518.0 348.6,519.9 347.8,516.2 338.0,518.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="368.5" y="506.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">14号楼 (6F)</text>
+<polygon points="289.9,487.2 309.8,483.4 309.8,481.4 325.0,478.0 328.1,492.6 322.6,493.6 324.1,497.4 313.1,500.1 311.9,494.4 308.6,498.1 294.1,500.3 294.8,503.6 284.8,505.1 284.1,501.6 278.1,502.6 275.9,488.9 289.5,485.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="301.9" y="490.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">7号楼 (6F)</text>
+<polygon points="398.1,548.9 418.1,544.9 418.1,543.0 433.4,539.6 436.4,554.1 431.0,555.3 432.4,559.0 421.5,561.8 420.1,556.0 416.9,559.8 402.5,561.9 403.1,565.2 393.1,566.6 392.5,563.2 386.4,564.1 384.2,550.5 397.7,547.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="410.2" y="552.4" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">16号楼 (6F)</text>
+<polygon points="536.6,582.0 556.6,578.1 556.6,576.1 571.9,572.8 574.9,587.4 569.5,588.4 570.9,592.1 560.0,594.9 558.6,589.1 555.4,592.9 541.0,595.0 541.6,598.4 531.6,599.9 531.0,596.4 524.9,597.2 522.6,583.6 536.2,580.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="548.8" y="585.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">42号楼 (6F)</text>
+<polygon points="470.0,597.1 490.0,593.1 490.0,591.2 505.2,587.9 508.3,602.4 502.9,603.5 504.2,607.1 493.3,610.0 492.0,604.1 488.8,607.9 474.4,610.1 474.9,613.4 465.0,614.9 464.4,611.4 458.2,612.4 456.0,598.6 469.6,595.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="482.1" y="600.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">40号楼 (6F)</text>
+<polygon points="401.2,614.5 407.9,612.6 408.6,614.6 424.7,610.8 424.5,609.2 430.6,607.9 431.1,609.8 437.9,608.0 440.4,618.8 402.4,627.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="420.8" y="616.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">38号楼 (6F)</text>
+<polygon points="341.4,628.8 348.0,626.9 348.8,629.0 364.9,625.0 364.6,623.5 370.6,622.1 371.2,624.1 378.0,622.4 380.5,633.1 342.5,641.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="360.9" y="631.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">35号楼 (6F)</text>
+<polygon points="222.5,659.1 229.1,657.4 229.9,659.4 246.0,655.5 245.7,654.0 251.7,652.6 252.4,654.5 259.0,652.8 261.6,663.5 223.6,672.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="242.0" y="661.4" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">31号楼 (6F)</text>
+<polygon points="275.4,646.6 281.4,644.9 282.1,646.9 298.1,642.9 297.4,640.8 304.1,639.0 304.9,640.9 310.9,639.4 314.2,650.5 272.6,661.0 270.1,649.9 276.0,648.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="292.1" y="650.2" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">34号楼 (6F)</text>
+<polygon points="152.6,673.5 159.4,671.6 160.0,674.0 181.5,668.1 180.7,665.8 188.2,663.8 189.0,666.7 199.5,663.9 203.0,676.5 148.1,691.8 144.5,678.9 153.4,676.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="173.8" y="677.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">30号楼 (6F)</text>
+<polygon points="92.0,694.1 110.2,689.0 109.6,686.8 125.4,682.3 129.4,696.2 123.0,698.0 124.0,701.6 114.2,704.5 113.1,700.3 96.4,705.0 97.6,709.1 86.6,712.3 85.9,709.8 81.5,711.0 77.0,695.3 91.1,691.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="101.9" y="697.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">27号楼 (6F)</text>
+<polygon points="15.4,712.9 23.0,710.9 23.8,714.0 44.0,708.8 43.2,706.0 50.7,704.0 51.6,707.3 62.0,704.6 65.4,717.4 11.9,731.4 8.5,718.2 16.2,716.2" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="37.0" y="717.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">25号楼 (6F)</text>
+<polygon points="660.4,352.1 633.1,355.9 625.0,280.8 650.2,277.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="649.7,271.8 620.1,275.9 618.8,262.8 647.5,260.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="664.1,385.8 636.0,389.6 631.4,361.2 661.0,356.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="782.6,299.5 679.9,312.9 679.0,300.8 781.1,289.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="757.9,353.0 686.4,359.9 684.0,349.4 756.6,341.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="669.5,268.9 649.7,271.8 647.5,260.1 667.2,257.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="760.6,265.3 725.7,270.4 722.1,250.4 757.2,245.3" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="513.6,471.5 473.0,476.1 471.2,458.9 511.9,454.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="492.5" y="465.3" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">31幢 (6F)</text>
+<polygon points="559.6,440.8 519.1,445.4 517.4,428.0 557.9,423.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="538.5" y="434.4" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">30幢 (6F)</text>
+<polygon points="558.8,402.4 518.2,406.9 516.4,389.6 557.0,384.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="537.6" y="396.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">24幢 (6F)</text>
+<polygon points="555.6,362.4 515.0,367.0 513.2,349.8 553.9,345.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="550.9,322.9 510.2,327.5 508.5,310.2 549.1,305.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="529.6" y="316.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">13幢 (6F)</text>
+<polygon points="532.5,192.8 492.0,197.3 490.2,180.0 530.8,175.3" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="527.1,156.5 486.6,161.1 484.9,143.8 525.4,139.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="523.1,119.4 482.5,124.0 480.8,106.6 521.4,101.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="519.5,84.5 478.9,89.1 477.1,71.9 517.8,67.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="506.5,436.5 448.8,444.1 446.5,426.4 503.9,418.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="476.4" y="431.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">27幢 (6F)</text>
+<polygon points="492.5,402.9 434.9,410.4 432.6,392.8 489.9,385.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="462.5" y="397.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">23幢 (6F)</text>
+<polygon points="481.5,367.0 423.8,374.6 421.5,356.9 478.9,349.3" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="451.4" y="361.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">16幢 (6F)</text>
+<polygon points="464.1,330.0 406.4,337.6 404.2,319.9 461.5,312.2" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="434.1" y="325.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">15幢 (6F)</text>
+<polygon points="544.8,284.1 487.0,291.6 484.7,274.0 542.1,266.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="514.7" y="279.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">5幢 (6F)</text>
+<polygon points="468.8,291.8 411.0,299.4 408.8,281.8 466.1,274.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="438.8" y="286.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">3幢 (6F)</text>
+<polygon points="538.9,224.1 481.1,231.8 478.9,214.0 536.2,206.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="508.9" y="219.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">52号楼 (6F)</text>
+<polygon points="476.9,204.5 419.1,212.1 416.9,194.4 474.2,186.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="470.8,168.8 413.0,176.4 410.8,158.6 468.1,151.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="457.0,133.8 399.4,141.2 397.1,123.6 454.4,116.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="513.5,44.9 455.8,52.5 453.5,34.8 510.9,27.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="451.7,99.5 372.8,111.5 369.0,86.6 448.1,75.3" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="375.8,37.0 423.0,35.6 425.0,59.6 374.5,60.9 332.5,55.5 335.0,31.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="381.6,-3.0 417.5,-4.6 419.6,11.8 382.8,14.1 343.6,8.8 346.1,-7.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="616.9,182.2 599.6,183.8 598.2,167.0 615.2,165.6" fill="#fde8d7" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="619.8,205.8 602.5,207.3 601.1,190.6 618.1,189.1" fill="#fde8d7" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="634.0,163.6 675.7,158.4 679.8,191.0 668.2,208.1 628.9,213.1 626.5,193.1 637.1,191.4" fill="#fde8d7" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="634.1,41.5 656.5,39.1 659.9,59.6 648.1,60.5 656.2,110.4 668.1,109.9 670.6,127.9 596.6,138.5 592.1,105.6 607.3,103.4 607.6,111.0 633.2,107.6 631.2,101.6 640.5,100.3 637.8,72.4 589.9,78.6 586.2,55.0 634.1,50.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="646.1" y="89.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">周东幼儿园 (5F)</text>
+<polygon points="694.6,-57.4 689.7,-48.1 725.5,197.9 709.5,199.3 678.5,-49.0 684.7,-63.5" fill="#fde8d7" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="943.6,378.6 978.0,374.2 956.0,223.1 1029.2,214.4 1035.8,256.5 978.9,264.1 980.7,273.8 1036.5,266.9 1040.0,290.0 981.4,297.1 985.6,319.6 1044.1,312.0 1047.2,335.4 989.3,343.0 992.9,366.5 1056.6,357.6 1061.9,393.6 932.4,413.9 927.4,374.2 942.8,372.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="1029.8" y="315.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">吴迅中学 (4F)</text>
+<polygon points="776.5,482.5 779.1,477.4 816.6,486.5 811.0,512.9 774.5,503.1 772.5,509.5 723.2,498.5 729.0,471.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="802.0,533.0 796.6,558.1 749.0,546.8 755.1,522.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="786.2,590.5 785.1,624.1 720.4,618.4 723.2,586.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="810.7,125.0 724.4,139.3 720.5,118.8 805.6,104.3" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="765.5" y="121.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·西南侧楼 (6F)</text>
+<polygon points="794.0,38.4 707.6,52.6 703.8,32.1 788.9,17.8" fill="#fde8d7" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="748.7" y="35.3" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·西侧楼 (6F)</text>
+<polygon points="1148.8,5.9 1062.4,20.0 1058.5,-0.4 1143.6,-14.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="1103.5" y="2.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·东侧楼 (6F)</text>
+<polygon points="1021.9,18.6 935.5,32.9 931.6,12.4 1016.8,-2.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="976.6" y="15.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·东北侧楼 (6F)</text>
+<polygon points="910.9,25.5 824.5,39.8 820.6,19.3 905.7,4.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="865.6" y="22.4" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·西北侧楼 (6F)</text>
+<polygon points="919.0,116.2 832.6,130.5 828.8,110.0 913.9,95.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="873.8" y="113.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·西南侧楼 (6F)</text>
+<polygon points="1042.6,106.5 956.2,120.8 952.4,100.3 1037.5,85.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="997.4" y="103.4" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·东南侧楼 (6F)</text>
+<polygon points="1145.5,96.5 1059.1,110.8 1055.2,90.3 1140.4,75.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="1100.2" y="93.4" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·东侧楼 (6F)</text>
+<polygon points="1134.4,152.4 1048.0,166.6 1044.0,146.1 1129.3,131.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="1089.1" y="149.3" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·东南侧楼 (6F)</text>
+<polygon points="1037.5,167.5 951.1,181.8 947.2,161.2 1032.4,146.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="992.2" y="164.4" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·东南侧楼 (6F)</text>
+<polygon points="927.4,180.3 841.0,194.5 837.1,174.0 922.2,159.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="882.1" y="177.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·南侧楼 (6F)</text>
+<polygon points="818.0,195.0 731.6,209.1 727.6,188.8 812.9,174.3" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="772.8" y="191.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">汇福家园吉祥里·西南侧楼 (6F)</text>
+<polygon points="1130.9,987.1 1070.1,992.5 1067.2,959.7 1128.0,954.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="1135.6,1032.1 1074.9,1037.5 1072.0,1004.8 1132.8,999.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="1143.6,1080.5 1082.9,1085.9 1080.0,1053.1 1140.8,1047.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="1118.8,941.9 1087.6,944.7 1084.9,915.4 1073.1,916.4 1067.2,852.2 1110.1,848.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<polygon points="607.0,965.3 541.6,971.5 539.4,947.6 604.8,941.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="573.2" y="956.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东北侧楼 (6F)</text>
+<polygon points="613.6,1025.0 548.2,1031.2 546.0,1007.4 611.4,1001.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="579.8" y="1016.2" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东北侧楼 (6F)</text>
+<polygon points="626.1,1086.4 560.6,1092.6 558.4,1068.8 623.8,1062.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="592.2" y="1077.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东侧楼 (6F)</text>
+<polygon points="523.0,985.9 457.6,992.1 455.4,968.2 520.8,962.0" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="489.1" y="977.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东北侧楼 (6F)</text>
+<polygon points="444.9,1006.2 379.4,1012.5 377.1,988.6 442.5,982.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="411.0" y="997.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东北侧楼 (6F)</text>
+<polygon points="366.6,1025.2 301.1,1031.6 298.9,1007.8 364.2,1001.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="332.8" y="1016.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东北侧楼 (6F)</text>
+<polygon points="468.0,1071.8 402.6,1078.0 400.2,1054.1 465.8,1047.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="434.1" y="1062.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东北侧楼 (6F)</text>
+<polygon points="290.0,1048.2 224.5,1054.5 222.2,1030.6 287.6,1024.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="256.1" y="1039.4" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东北侧楼 (6F)</text>
+<polygon points="211.4,1072.1 146.0,1078.4 143.6,1054.5 209.1,1048.1" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="177.5" y="1063.2" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·北侧楼 (6F)</text>
+<polygon points="132.5,1093.4 67.1,1099.6 64.9,1075.8 130.2,1069.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="98.6" y="1084.6" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·北侧楼 (6F)</text>
+<polygon points="167.2,1168.8 101.7,1175.0 99.5,1151.1 164.9,1144.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="133.4" y="1160.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·北侧楼 (6F)</text>
+<polygon points="366.6,1144.2 301.1,1150.5 298.9,1126.6 364.2,1120.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="332.8" y="1135.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东北侧楼 (6F)</text>
+<polygon points="457.5,1137.5 392.1,1143.9 389.9,1120.0 455.2,1113.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="423.6" y="1128.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东北侧楼 (6F)</text>
+<polygon points="548.1,1131.5 482.8,1137.8 480.5,1114.0 545.9,1107.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="514.2" y="1122.8" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东侧楼 (6F)</text>
+<polygon points="272.9,1153.2 218.5,1190.2 205.0,1170.4 259.4,1133.4" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="238.9" y="1161.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园·东北侧楼 (6F)</text>
+<polygon points="800.0,992.1 734.5,993.8 734.1,979.6 800.4,977.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="767.2" y="985.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园东区·西侧楼 (6F)</text>
+<polygon points="799.5,1061.2 734.0,1062.8 733.6,1048.8 799.9,1046.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="766.8" y="1055.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园东区·西南侧楼 (6F)</text>
+<polygon points="945.2,1048.1 879.7,1049.6 879.5,1035.6 945.6,1033.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="912.5" y="1041.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园东区·东侧楼 (6F)</text>
+<polygon points="937.9,977.1 872.4,978.8 872.1,964.6 938.2,962.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="905.1" y="970.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园东区·东北侧楼 (6F)</text>
+<polygon points="882.6,1124.1 825.7,1124.5 825.4,1110.4 881.4,1109.7" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="853.8" y="1117.2" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园东区·南侧楼 (6F)</text>
+<polygon points="967.6,1121.9 910.8,1122.2 910.4,1108.1 966.4,1107.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="938.9" y="1115.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园东区·东南侧楼 (6F)</text>
+<polygon points="801.5,1128.2 744.5,1128.6 744.2,1114.6 800.1,1113.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="772.6" y="1121.5" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园东区·西南侧楼 (6F)</text>
+<polygon points="788.6,932.1 722.5,945.1 719.4,930.1 783.2,916.8" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="753.9" y="931.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园东区·西北侧楼 (6F)</text>
+<polygon points="896.4,908.9 824.1,925.9 821.0,910.8 891.6,895.5" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="858.9" y="909.9" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱星家园东区·北侧楼 (6F)</text>
+<polygon points="618.1,1207.1 553.9,1203.8 553.6,1189.6 619.9,1190.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="586.5" y="1197.2" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">鹤沙航城昱丽家园·东北侧楼 (6F)</text>
+<polygon points="973.4,1184.7 917.5,1185.4 915.5,1173.1 973.1,1172.6" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="944.9" y="1179.0" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">新黄浦南馨佳苑·东北侧楼 (6F)</text>
+<polygon points="1059.9,1183.0 1004.0,1183.6 1002.0,1171.5 1059.8,1170.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="1031.4" y="1177.2" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">新黄浦南馨佳苑·东北侧楼 (6F)</text>
+<polygon points="785.2,1191.9 729.4,1192.5 727.4,1180.4 785.1,1179.9" fill="#dfe5ec" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="756.8" y="1186.1" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">新黄浦南馨佳苑·西北侧楼 (6F)</text>
+<polygon points="1143.4,1156.2 1161.4,1153.9 1172.6,1209.2 1120.5,1215.8 1119.3,1181.6 1149.1,1177.2" fill="#d8e8f8" stroke="#9aa6b4" stroke-width="1.2"/>
+<text x="1144.8" y="1195.4" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#2c3a47" text-anchor="middle" dominant-baseline="central">浦惠养老鹤韵养护院 (8F)</text>
+<circle cx="600.0" cy="600.0" r="8" fill="#d93829" stroke="#ffffff" stroke-width="2.5"/>
+<text x="614.0" y="604.0" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="#b82518">瑞和苑·东门 (0,0 基准锚点)</text>
+</svg>

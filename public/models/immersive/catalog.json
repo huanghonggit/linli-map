@@ -1,6 +1,6 @@
 {
-  "version": "2.2.0",
-  "updatedAt": "2026-11-30",
+  "version": "2.4.0",
+  "updatedAt": "2026-12-02",
   "packs": [
     {
       "id": "hangzhou-10km",
@@ -11,7 +11,7 @@
       "lon": 120.1557,
       "lat": 30.25186,
       "radiusKm": 10,
-      "version": "2.2.0",
+      "version": "2.4.0",
       "builtAt": "2026-11-30",
       "lod": 2,
       "overtureRelease": null,
@@ -33,10 +33,15 @@
         "water": 1257,
         "greens": 3087,
         "trees": 173109,
-        "pois": 4235
+        "pois": 19890,
+        "buildingsLabeled": 12355,
+        "busStops": 2827,
+        "metroStops": 764,
+        "compounds": 1487,
+        "shopsLabeled": 1409
       },
-      "totalBytes": 8313635,
-      "totalMB": 7.93,
+      "totalBytes": 9087972,
+      "totalMB": 8.67,
       "fileCount": 72,
       "previewUrl": "/models/immersive/hangzhou-10km/preview.webp",
       "packUrl": "/models/immersive/hangzhou-10km/pack.json"
@@ -50,11 +55,12 @@
       "lon": 121.58448422,
       "lat": 31.08790789,
       "radiusKm": 10,
-      "version": "2.2.0",
+      "version": "2.4.0",
       "builtAt": "2026-11-30",
       "lod": 2,
       "overtureRelease": null,
       "sources": [
+        "Blender 4.2 LTS 瑞和苑东门方圆5公里马路实景建模 (z19 0.26m超清卫片/盲道人行道/河道拱桥/小区门楼)",
         "OpenStreetMap (道路/斑马线/红绿灯/水系/绿地/路口路牌/实名地标)",
         "Esri Wayback 2026-11-18 (10km 全域 + 3.6km 1.75m 高清离线正射航拍)",
         "GEDTM30 v1.2 (30m 裸地真实地形高程)",
@@ -72,13 +78,43 @@
         "water": 253,
         "greens": 836,
         "trees": 140535,
-        "pois": 2380
+        "pois": 10116,
+        "buildingsLabeled": 6338,
+        "busStops": 1622,
+        "metroStops": 109,
+        "compounds": 550,
+        "shopsLabeled": 1131
       },
-      "totalBytes": 6026264,
-      "totalMB": 5.75,
-      "fileCount": 72,
+      "totalBytes": 387166714,
+      "totalMB": 369.23,
+      "fileCount": 99,
       "previewUrl": "/models/immersive/ruiheyuan-10km/preview.webp",
-      "packUrl": "/models/immersive/ruiheyuan-10km/pack.json"
+      "packUrl": "/models/immersive/ruiheyuan-10km/pack.json",
+      "blender5km": {
+        "manifestFile": "blender_5km/manifest.json",
+        "center": {
+          "name": "瑞和苑东门",
+          "x": 309.3,
+          "z": 0.9,
+          "lon": 121.587729,
+          "lat": 31.0879,
+          "gateArch": {
+            "x": 299.5,
+            "z": -2.2
+          }
+        },
+        "grid": {
+          "n": 5,
+          "tileMeters": 2000.0,
+          "radiusMeters": 5000.0,
+          "xMin": -4690.7,
+          "xMax": 5309.3,
+          "zMin": -4999.1,
+          "zMax": 5000.9
+        },
+        "totalMB": 358.86,
+        "totalTriangles": 3487082
+      }
     },
     {
       "id": "shanghai-10km",
@@ -89,7 +125,7 @@
       "lon": 121.4715447,
       "lat": 31.2319264,
       "radiusKm": 10,
-      "version": "2.2.0",
+      "version": "2.4.0",
       "builtAt": "2026-11-30",
       "lod": 2,
       "overtureRelease": null,
@@ -111,10 +147,15 @@
         "water": 398,
         "greens": 1648,
         "trees": 198546,
-        "pois": 8460
+        "pois": 40768,
+        "buildingsLabeled": 23659,
+        "busStops": 3764,
+        "metroStops": 1011,
+        "compounds": 3980,
+        "shopsLabeled": 6273
       },
-      "totalBytes": 13298678,
-      "totalMB": 12.68,
+      "totalBytes": 14637047,
+      "totalMB": 13.96,
       "fileCount": 73,
       "previewUrl": "/models/immersive/shanghai-10km/preview.webp",
       "packUrl": "/models/immersive/shanghai-10km/pack.json"
@@ -128,7 +169,7 @@
       "lon": 117.2036841,
       "lat": 39.1357517,
       "radiusKm": 10,
-      "version": "2.2.0",
+      "version": "2.4.0",
       "builtAt": "2026-11-30",
       "lod": 2,
       "overtureRelease": null,
@@ -150,10 +191,15 @@
         "water": 293,
         "greens": 1108,
         "trees": 213304,
-        "pois": 2738
+        "pois": 12431,
+        "buildingsLabeled": 6937,
+        "busStops": 1795,
+        "metroStops": 322,
+        "compounds": 1320,
+        "shopsLabeled": 1142
       },
-      "totalBytes": 9283916,
-      "totalMB": 8.85,
+      "totalBytes": 9770737,
+      "totalMB": 9.32,
       "fileCount": 73,
       "previewUrl": "/models/immersive/tianjin-10km/preview.webp",
       "packUrl": "/models/immersive/tianjin-10km/pack.json"

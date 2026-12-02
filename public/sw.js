@@ -33,11 +33,31 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
 
-  // User-chosen 10 km offline packs: serve from user's downloaded pack cache when present, never force-cache silently.
+  // User-chosen 10 km offline packs:
+  // - Lightweight annotation/manifest files use network-first with offline cache fallback (and update existing cache in-place)
+  // - Heavy binary terrain/mesh/imagery chunks stay cache-first (never silently auto-cached before user opts in)
   if (url.pathname.startsWith("/models/immersive/")) {
+    const isMutableAnnotation =
+      url.pathname.endsWith("/catalog.json") ||
+      url.pathname.endsWith("/pack.json") ||
+      url.pathname.endsWith("/annotations.json.gz") ||
+      url.pathname.includes("/streets/");
     event.respondWith(
       caches.open(IMMERSIVE_PACK_CACHE).then(async (cache) => {
         const hit = await cache.match(req);
+        if (isMutableAnnotation) {
+          try {
+            const net = await fetch(req);
+            if (net.ok) {
+              if (hit) cache.put(req, net.clone()).catch(() => {});
+              return net;
+            }
+          } catch {
+            /* offline: fall back to cached copy */
+          }
+          if (hit) return hit;
+          return fetch(req);
+        }
         if (hit) return hit;
         return fetch(req);
       }),

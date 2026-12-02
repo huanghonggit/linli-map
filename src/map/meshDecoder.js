@@ -45,41 +45,48 @@ export function decodeBuildingBuffers(buffer) {
   // Copy into standalone TypedArray so the original decompressed buffer can be GC'd / transferred cleanly.
   const indexArray = new Index(indexSlice);
 
-  // Precompute vertical wall limits [baseY, roofY] per vertex for photorealistic procedural facades.
+  // Precompute vertical wall limits [baseY, roofY] per vertex from all wall triangles (|ny| < 0.38).
   const limits = new Float32Array(positions.count * 2);
   const filled = new Uint8Array(positions.count);
   for (let i = 0; i < indexArray.length; i += 3) {
-    for (let k = 0; k < 3; k++) {
-      const a = indexArray[i + k];
-      const b = indexArray[i + ((k + 1) % 3)];
-      const ax = xyz[a * 3], ay = xyz[a * 3 + 1], az = xyz[a * 3 + 2];
-      const bx = xyz[b * 3], by = xyz[b * 3 + 1], bz = xyz[b * 3 + 2];
-      if (ax !== bx || az !== bz || ay === by) continue;
-      const lo = ay < by ? ay : by;
-      const hi = ay > by ? ay : by;
-      if (!filled[a] || hi - lo > limits[a * 2 + 1] - limits[a * 2]) {
-        limits[a * 2] = lo;
-        limits[a * 2 + 1] = hi;
-        filled[a] = 1;
-      }
-      if (!filled[b] || hi - lo > limits[b * 2 + 1] - limits[b * 2]) {
-        limits[b * 2] = lo;
-        limits[b * 2 + 1] = hi;
-        filled[b] = 1;
-      }
-    }
-  }
-  // Roof vertices that don't share an upright edge (e.g. pitched roof peaks or interior triangles) inherit neighbor height.
-  for (let i = 0; i < indexArray.length; i += 3) {
     const a = indexArray[i], b = indexArray[i + 1], c = indexArray[i + 2];
-    const ref = filled[a] ? a : filled[b] ? b : filled[c] ? c : -1;
-    if (ref < 0) continue;
-    const lo = limits[ref * 2], hi = limits[ref * 2 + 1];
+    const ax = xyz[a * 3], ay = xyz[a * 3 + 1], az = xyz[a * 3 + 2];
+    const bx = xyz[b * 3], by = xyz[b * 3 + 1], bz = xyz[b * 3 + 2];
+    const cx = xyz[c * 3], cy = xyz[c * 3 + 1], cz = xyz[c * 3 + 2];
+    const ux = bx - ax, uy = by - ay, uz = bz - az;
+    const vx = cx - ax, vy = cy - ay, vz = cz - az;
+    const nx = uy * vz - uz * vy;
+    const ny = uz * vx - ux * vz;
+    const nz = ux * vy - uy * vx;
+    const nLen = Math.hypot(nx, ny, nz);
+    if (nLen < 1e-4 || Math.abs(ny) / nLen > 0.38) continue;
+    const lo = Math.min(ay, by, cy);
+    const hi = Math.max(ay, by, cy);
+    if (hi - lo < 0.25) continue;
     for (const v of [a, b, c]) {
       if (!filled[v]) {
         limits[v * 2] = lo;
-        limits[v * 2 + 1] = Math.max(hi, xyz[v * 3 + 1]);
+        limits[v * 2 + 1] = hi;
         filled[v] = 1;
+      } else {
+        if (lo < limits[v * 2]) limits[v * 2] = lo;
+        if (hi > limits[v * 2 + 1]) limits[v * 2 + 1] = hi;
+      }
+    }
+  }
+  // Propagate wall [baseY, roofY] across shared roof triangles cleanly.
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < indexArray.length; i += 3) {
+      const a = indexArray[i], b = indexArray[i + 1], c = indexArray[i + 2];
+      const ref = filled[a] ? a : filled[b] ? b : filled[c] ? c : -1;
+      if (ref < 0) continue;
+      const lo = limits[ref * 2], hi = limits[ref * 2 + 1];
+      for (const v of [a, b, c]) {
+        if (!filled[v]) {
+          limits[v * 2] = Math.min(lo, xyz[v * 3 + 1]);
+          limits[v * 2 + 1] = Math.max(hi, xyz[v * 3 + 1]);
+          filled[v] = 1;
+        }
       }
     }
   }
@@ -91,5 +98,70 @@ export function decodeBuildingBuffers(buffer) {
     }
   }
 
-  return { positions: xyz, indices: indexArray, limits };
+  // Compute per-building connected-component metadata: [centroidX, centroidZ, footprintSpan, aspect]
+  // Locks every wall & roof vertex of an individual building to its exact real satellite rooftop!
+  const vCount = positions.count;
+  const parent = new Int32Array(vCount);
+  for (let i = 0; i < vCount; i++) parent[i] = i;
+  const findRoot = (x) => {
+    let r = x;
+    while (parent[r] !== r) r = parent[r];
+    let c = x;
+    while (c !== r) {
+      const nxt = parent[c];
+      parent[c] = r;
+      c = nxt;
+    }
+    return r;
+  };
+  for (let i = 0; i < indexArray.length; i += 3) {
+    const ra = findRoot(indexArray[i]);
+    const rb = findRoot(indexArray[i + 1]);
+    const rc = findRoot(indexArray[i + 2]);
+    if (rb !== ra) parent[rb] = ra;
+    if (rc !== ra) parent[rc] = ra;
+  }
+
+  const minX = new Float32Array(vCount).fill(Infinity);
+  const maxX = new Float32Array(vCount).fill(-Infinity);
+  const minY = new Float32Array(vCount).fill(Infinity);
+  const minZ = new Float32Array(vCount).fill(Infinity);
+  const maxZ = new Float32Array(vCount).fill(-Infinity);
+  const sumX = new Float32Array(vCount);
+  const sumZ = new Float32Array(vCount);
+  const cnt = new Uint32Array(vCount);
+
+  for (let v = 0; v < vCount; v++) {
+    const r = findRoot(v);
+    const vx = xyz[v * 3];
+    const vy = xyz[v * 3 + 1];
+    const vz = xyz[v * 3 + 2];
+    if (vx < minX[r]) minX[r] = vx;
+    if (vx > maxX[r]) maxX[r] = vx;
+    if (vy < minY[r]) minY[r] = vy;
+    if (vz < minZ[r]) minZ[r] = vz;
+    if (vz > maxZ[r]) maxZ[r] = vz;
+    sumX[r] += vx;
+    sumZ[r] += vz;
+    cnt[r]++;
+  }
+
+  // bldgMeta: [centroidX, centroidZ, bldgMinBaseY, floor(spanM) + clamp(aspect * 0.1, 0.05, 0.95)]
+  const bldgMeta = new Float32Array(vCount * 4);
+  for (let v = 0; v < vCount; v++) {
+    const r = parent[v];
+    const c = cnt[r] || 1;
+    const dx = Math.max(1.5, maxX[r] - minX[r]);
+    const dz = Math.max(1.5, maxZ[r] - minZ[r]);
+    const hiD = dx > dz ? dx : dz;
+    const loD = dx > dz ? dz : dx;
+    const span = Math.max(2, Math.min(999, Math.round(Math.hypot(dx, dz))));
+    const aspectFrac = Math.min(0.95, Math.max(0.05, (hiD / loD) * 0.1));
+    bldgMeta[v * 4] = sumX[r] / c;
+    bldgMeta[v * 4 + 1] = sumZ[r] / c;
+    bldgMeta[v * 4 + 2] = Number.isFinite(minY[r]) ? minY[r] : limits[v * 2];
+    bldgMeta[v * 4 + 3] = span + aspectFrac;
+  }
+
+  return { positions: xyz, indices: indexArray, limits, bldgMeta };
 }

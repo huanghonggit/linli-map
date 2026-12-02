@@ -1,1 +1,1073 @@
-{"id":"ruiheyuan-10km","anchorId":"ruiheyuan","name":"浦东瑞和苑 10公里实景空间","city":"浦东瑞和苑","address":"上海市浦东新区瑞和路168弄","lon":121.58448422,"lat":31.08790789,"radius":10000,"radiusKm":10,"halfWidth":10800,"gridSize":721,"tileGrid":6,"blockWidth":3600.0,"lod":2,"version":"2.2.0","builtAt":"2026-11-30","overtureRelease":null,"coreImagery":{"zoom":16,"halfWidth":1800.0,"resolutionPx":2048,"metersPerPx":1.76,"tilesFetched":64,"tilesTotal":64,"source":"Esri Wayback 2026-11-18"},"overviewImagery":{"zoom":14,"halfWidth":10800,"resolutionPx":2048,"metersPerPx":10.55,"tilesFetched":132,"tilesTotal":132,"source":"Esri Wayback 2026-11-18"},"sources":["OpenStreetMap (道路/斑马线/红绿灯/水系/绿地/路口路牌/实名地标)","Esri Wayback 2026-11-18 (10km 全域 + 3.6km 1.75m 高清离线正射航拍)","GEDTM30 v1.2 (30m 裸地真实地形高程)","CNBH-10m (建筑物高度遥感补全)"],"stats":{"buildings":15293,"overtureAdded":0,"overtureEnriched":0,"triangles":205130,"roads":14238,"crossings":152,"signals":653,"signs":1193,"water":253,"greens":836,"trees":140535,"pois":2380},"heightCounts":{"raster":14240,"default":919,"levels":127,"tag":7},"roofCounts":{"flat":13404,"hipped":1889},"terrainMin":-0.2,"terrainMax":38.0,"totalBytes":6026264,"totalMB":5.75,"buildingChunks":[{"file":"buildings/b-0-1.glb.gz","gx":0,"gz":1,"x":-9000.0,"z":-5400.0,"triangles":10471,"bytes":69449},{"file":"buildings/b-0-2.glb.gz","gx":0,"gz":2,"x":-9000.0,"z":-1800.0,"triangles":4403,"bytes":29488},{"file":"buildings/b-0-3.glb.gz","gx":0,"gz":3,"x":-9000.0,"z":1800.0,"triangles":4523,"bytes":30485},{"file":"buildings/b-0-4.glb.gz","gx":0,"gz":4,"x":-9000.0,"z":5400.0,"triangles":464,"bytes":3549},{"file":"buildings/b-1-0.glb.gz","gx":1,"gz":0,"x":-5400.0,"z":-9000.0,"triangles":6500,"bytes":42695},{"file":"buildings/b-1-1.glb.gz","gx":1,"gz":1,"x":-5400.0,"z":-5400.0,"triangles":12621,"bytes":84378},{"file":"buildings/b-1-2.glb.gz","gx":1,"gz":2,"x":-5400.0,"z":-1800.0,"triangles":521,"bytes":4112},{"file":"buildings/b-1-3.glb.gz","gx":1,"gz":3,"x":-5400.0,"z":1800.0,"triangles":7611,"bytes":51069},{"file":"buildings/b-1-4.glb.gz","gx":1,"gz":4,"x":-5400.0,"z":5400.0,"triangles":12341,"bytes":77986},{"file":"buildings/b-1-5.glb.gz","gx":1,"gz":5,"x":-5400.0,"z":9000.0,"triangles":450,"bytes":3478},{"file":"buildings/b-2-0.glb.gz","gx":2,"gz":0,"x":-1800.0,"z":-9000.0,"triangles":7814,"bytes":52383},{"file":"buildings/b-2-1.glb.gz","gx":2,"gz":1,"x":-1800.0,"z":-5400.0,"triangles":50488,"bytes":322370},{"file":"buildings/b-2-2.glb.gz","gx":2,"gz":2,"x":-1800.0,"z":-1800.0,"triangles":11089,"bytes":73304},{"file":"buildings/b-2-3.glb.gz","gx":2,"gz":3,"x":-1800.0,"z":1800.0,"triangles":1446,"bytes":10240},{"file":"buildings/b-2-4.glb.gz","gx":2,"gz":4,"x":-1800.0,"z":5400.0,"triangles":1771,"bytes":12307},{"file":"buildings/b-2-5.glb.gz","gx":2,"gz":5,"x":-1800.0,"z":9000.0,"triangles":360,"bytes":2996},{"file":"buildings/b-3-0.glb.gz","gx":3,"gz":0,"x":1800.0,"z":-9000.0,"triangles":1835,"bytes":12707},{"file":"buildings/b-3-1.glb.gz","gx":3,"gz":1,"x":1800.0,"z":-5400.0,"triangles":8108,"bytes":54814},{"file":"buildings/b-3-2.glb.gz","gx":3,"gz":2,"x":1800.0,"z":-1800.0,"triangles":10758,"bytes":71128},{"file":"buildings/b-3-3.glb.gz","gx":3,"gz":3,"x":1800.0,"z":1800.0,"triangles":5699,"bytes":38074},{"file":"buildings/b-3-4.glb.gz","gx":3,"gz":4,"x":1800.0,"z":5400.0,"triangles":4880,"bytes":32719},{"file":"buildings/b-3-5.glb.gz","gx":3,"gz":5,"x":1800.0,"z":9000.0,"triangles":886,"bytes":6378},{"file":"buildings/b-4-0.glb.gz","gx":4,"gz":0,"x":5400.0,"z":-9000.0,"triangles":86,"bytes":1096},{"file":"buildings/b-4-1.glb.gz","gx":4,"gz":1,"x":5400.0,"z":-5400.0,"triangles":9133,"bytes":58608},{"file":"buildings/b-4-2.glb.gz","gx":4,"gz":2,"x":5400.0,"z":-1800.0,"triangles":3677,"bytes":24439},{"file":"buildings/b-4-3.glb.gz","gx":4,"gz":3,"x":5400.0,"z":1800.0,"triangles":260,"bytes":2300},{"file":"buildings/b-4-4.glb.gz","gx":4,"gz":4,"x":5400.0,"z":5400.0,"triangles":15987,"bytes":102965},{"file":"buildings/b-4-5.glb.gz","gx":4,"gz":5,"x":5400.0,"z":9000.0,"triangles":4671,"bytes":30123},{"file":"buildings/b-5-1.glb.gz","gx":5,"gz":1,"x":9000.0,"z":-5400.0,"triangles":2467,"bytes":16769},{"file":"buildings/b-5-2.glb.gz","gx":5,"gz":2,"x":9000.0,"z":-1800.0,"triangles":2893,"bytes":19228},{"file":"buildings/b-5-3.glb.gz","gx":5,"gz":3,"x":9000.0,"z":1800.0,"triangles":495,"bytes":3717},{"file":"buildings/b-5-4.glb.gz","gx":5,"gz":4,"x":9000.0,"z":5400.0,"triangles":422,"bytes":3315}],"streetChunks":[{"file":"streets/s-0-1.json.gz","gx":0,"gz":1,"x":-9000.0,"z":-5400.0,"bytes":25702},{"file":"streets/s-0-2.json.gz","gx":0,"gz":2,"x":-9000.0,"z":-1800.0,"bytes":47545},{"file":"streets/s-0-3.json.gz","gx":0,"gz":3,"x":-9000.0,"z":1800.0,"bytes":69734},{"file":"streets/s-0-4.json.gz","gx":0,"gz":4,"x":-9000.0,"z":5400.0,"bytes":26360},{"file":"streets/s-0-5.json.gz","gx":0,"gz":5,"x":-9000.0,"z":9000.0,"bytes":648},{"file":"streets/s-1-0.json.gz","gx":1,"gz":0,"x":-5400.0,"z":-9000.0,"bytes":24017},{"file":"streets/s-1-1.json.gz","gx":1,"gz":1,"x":-5400.0,"z":-5400.0,"bytes":59407},{"file":"streets/s-1-2.json.gz","gx":1,"gz":2,"x":-5400.0,"z":-1800.0,"bytes":41310},{"file":"streets/s-1-3.json.gz","gx":1,"gz":3,"x":-5400.0,"z":1800.0,"bytes":43367},{"file":"streets/s-1-4.json.gz","gx":1,"gz":4,"x":-5400.0,"z":5400.0,"bytes":59857},{"file":"streets/s-1-5.json.gz","gx":1,"gz":5,"x":-5400.0,"z":9000.0,"bytes":16713},{"file":"streets/s-2-0.json.gz","gx":2,"gz":0,"x":-1800.0,"z":-9000.0,"bytes":49649},{"file":"streets/s-2-1.json.gz","gx":2,"gz":1,"x":-1800.0,"z":-5400.0,"bytes":61173},{"file":"streets/s-2-2.json.gz","gx":2,"gz":2,"x":-1800.0,"z":-1800.0,"bytes":44104},{"file":"streets/s-2-3.json.gz","gx":2,"gz":3,"x":-1800.0,"z":1800.0,"bytes":40778},{"file":"streets/s-2-4.json.gz","gx":2,"gz":4,"x":-1800.0,"z":5400.0,"bytes":41367},{"file":"streets/s-2-5.json.gz","gx":2,"gz":5,"x":-1800.0,"z":9000.0,"bytes":39128},{"file":"streets/s-3-0.json.gz","gx":3,"gz":0,"x":1800.0,"z":-9000.0,"bytes":52650},{"file":"streets/s-3-1.json.gz","gx":3,"gz":1,"x":1800.0,"z":-5400.0,"bytes":52272},{"file":"streets/s-3-2.json.gz","gx":3,"gz":2,"x":1800.0,"z":-1800.0,"bytes":53213},{"file":"streets/s-3-3.json.gz","gx":3,"gz":3,"x":1800.0,"z":1800.0,"bytes":54042},{"file":"streets/s-3-4.json.gz","gx":3,"gz":4,"x":1800.0,"z":5400.0,"bytes":47016},{"file":"streets/s-3-5.json.gz","gx":3,"gz":5,"x":1800.0,"z":9000.0,"bytes":30674},{"file":"streets/s-4-0.json.gz","gx":4,"gz":0,"x":5400.0,"z":-9000.0,"bytes":20432},{"file":"streets/s-4-1.json.gz","gx":4,"gz":1,"x":5400.0,"z":-5400.0,"bytes":84303},{"file":"streets/s-4-2.json.gz","gx":4,"gz":2,"x":5400.0,"z":-1800.0,"bytes":56730},{"file":"streets/s-4-3.json.gz","gx":4,"gz":3,"x":5400.0,"z":1800.0,"bytes":44498},{"file":"streets/s-4-4.json.gz","gx":4,"gz":4,"x":5400.0,"z":5400.0,"bytes":53088},{"file":"streets/s-4-5.json.gz","gx":4,"gz":5,"x":5400.0,"z":9000.0,"bytes":17649},{"file":"streets/s-5-0.json.gz","gx":5,"gz":0,"x":9000.0,"z":-9000.0,"bytes":1640},{"file":"streets/s-5-1.json.gz","gx":5,"gz":1,"x":9000.0,"z":-5400.0,"bytes":37359},{"file":"streets/s-5-2.json.gz","gx":5,"gz":2,"x":9000.0,"z":-1800.0,"bytes":34097},{"file":"streets/s-5-3.json.gz","gx":5,"gz":3,"x":9000.0,"z":1800.0,"bytes":36556},{"file":"streets/s-5-4.json.gz","gx":5,"gz":4,"x":9000.0,"z":5400.0,"bytes":20170},{"file":"streets/s-5-5.json.gz","gx":5,"gz":5,"x":9000.0,"z":9000.0,"bytes":201}],"files":[{"path":"preview.webp","bytes":62338},{"path":"terrain.i16.gz","bytes":404280},{"path":"satellite_10km.webp","bytes":1711006},{"path":"core_hires.webp","bytes":1112522},{"path":"buildings/b-0-1.glb.gz","bytes":69449},{"path":"buildings/b-0-2.glb.gz","bytes":29488},{"path":"buildings/b-0-3.glb.gz","bytes":30485},{"path":"buildings/b-0-4.glb.gz","bytes":3549},{"path":"buildings/b-1-0.glb.gz","bytes":42695},{"path":"buildings/b-1-1.glb.gz","bytes":84378},{"path":"buildings/b-1-2.glb.gz","bytes":4112},{"path":"buildings/b-1-3.glb.gz","bytes":51069},{"path":"buildings/b-1-4.glb.gz","bytes":77986},{"path":"buildings/b-1-5.glb.gz","bytes":3478},{"path":"buildings/b-2-0.glb.gz","bytes":52383},{"path":"buildings/b-2-1.glb.gz","bytes":322370},{"path":"buildings/b-2-2.glb.gz","bytes":73304},{"path":"buildings/b-2-3.glb.gz","bytes":10240},{"path":"buildings/b-2-4.glb.gz","bytes":12307},{"path":"buildings/b-2-5.glb.gz","bytes":2996},{"path":"buildings/b-3-0.glb.gz","bytes":12707},{"path":"buildings/b-3-1.glb.gz","bytes":54814},{"path":"buildings/b-3-2.glb.gz","bytes":71128},{"path":"buildings/b-3-3.glb.gz","bytes":38074},{"path":"buildings/b-3-4.glb.gz","bytes":32719},{"path":"buildings/b-3-5.glb.gz","bytes":6378},{"path":"buildings/b-4-0.glb.gz","bytes":1096},{"path":"buildings/b-4-1.glb.gz","bytes":58608},{"path":"buildings/b-4-2.glb.gz","bytes":24439},{"path":"buildings/b-4-3.glb.gz","bytes":2300},{"path":"buildings/b-4-4.glb.gz","bytes":102965},{"path":"buildings/b-4-5.glb.gz","bytes":30123},{"path":"buildings/b-5-1.glb.gz","bytes":16769},{"path":"buildings/b-5-2.glb.gz","bytes":19228},{"path":"buildings/b-5-3.glb.gz","bytes":3717},{"path":"buildings/b-5-4.glb.gz","bytes":3315},{"path":"streets/s-0-1.json.gz","bytes":25702},{"path":"streets/s-0-2.json.gz","bytes":47545},{"path":"streets/s-0-3.json.gz","bytes":69734},{"path":"streets/s-0-4.json.gz","bytes":26360},{"path":"streets/s-0-5.json.gz","bytes":648},{"path":"streets/s-1-0.json.gz","bytes":24017},{"path":"streets/s-1-1.json.gz","bytes":59407},{"path":"streets/s-1-2.json.gz","bytes":41310},{"path":"streets/s-1-3.json.gz","bytes":43367},{"path":"streets/s-1-4.json.gz","bytes":59857},{"path":"streets/s-1-5.json.gz","bytes":16713},{"path":"streets/s-2-0.json.gz","bytes":49649},{"path":"streets/s-2-1.json.gz","bytes":61173},{"path":"streets/s-2-2.json.gz","bytes":44104},{"path":"streets/s-2-3.json.gz","bytes":40778},{"path":"streets/s-2-4.json.gz","bytes":41367},{"path":"streets/s-2-5.json.gz","bytes":39128},{"path":"streets/s-3-0.json.gz","bytes":52650},{"path":"streets/s-3-1.json.gz","bytes":52272},{"path":"streets/s-3-2.json.gz","bytes":53213},{"path":"streets/s-3-3.json.gz","bytes":54042},{"path":"streets/s-3-4.json.gz","bytes":47016},{"path":"streets/s-3-5.json.gz","bytes":30674},{"path":"streets/s-4-0.json.gz","bytes":20432},{"path":"streets/s-4-1.json.gz","bytes":84303},{"path":"streets/s-4-2.json.gz","bytes":56730},{"path":"streets/s-4-3.json.gz","bytes":44498},{"path":"streets/s-4-4.json.gz","bytes":53088},{"path":"streets/s-4-5.json.gz","bytes":17649},{"path":"streets/s-5-0.json.gz","bytes":1640},{"path":"streets/s-5-1.json.gz","bytes":37359},{"path":"streets/s-5-2.json.gz","bytes":34097},{"path":"streets/s-5-3.json.gz","bytes":36556},{"path":"streets/s-5-4.json.gz","bytes":20170},{"path":"streets/s-5-5.json.gz","bytes":201}]}
+{
+  "id": "ruiheyuan-10km",
+  "anchorId": "ruiheyuan",
+  "name": "浦东瑞和苑 10公里实景空间",
+  "city": "浦东瑞和苑",
+  "address": "上海市浦东新区瑞和路168弄",
+  "lon": 121.58448422,
+  "lat": 31.08790789,
+  "radius": 10000,
+  "radiusKm": 10,
+  "halfWidth": 10800,
+  "gridSize": 721,
+  "tileGrid": 6,
+  "blockWidth": 3600.0,
+  "lod": 2,
+  "version": "2.4.0",
+  "builtAt": "2026-11-30",
+  "overtureRelease": null,
+  "coreImagery": {
+    "zoom": 16,
+    "halfWidth": 1800.0,
+    "resolutionPx": 2048,
+    "metersPerPx": 1.76,
+    "tilesFetched": 64,
+    "tilesTotal": 64,
+    "source": "Esri Wayback 2026-11-18"
+  },
+  "overviewImagery": {
+    "zoom": 14,
+    "halfWidth": 10800,
+    "resolutionPx": 2048,
+    "metersPerPx": 10.55,
+    "tilesFetched": 132,
+    "tilesTotal": 132,
+    "source": "Esri Wayback 2026-11-18"
+  },
+  "sources": [
+    "Blender 4.2 LTS 瑞和苑东门方圆5公里马路实景建模 (z19 0.26m超清卫片/盲道人行道/河道拱桥/小区门楼)",
+    "OpenStreetMap (道路/斑马线/红绿灯/水系/绿地/路口路牌/实名地标)",
+    "Esri Wayback 2026-11-18 (10km 全域 + 3.6km 1.75m 高清离线正射航拍)",
+    "GEDTM30 v1.2 (30m 裸地真实地形高程)",
+    "CNBH-10m (建筑物高度遥感补全)"
+  ],
+  "stats": {
+    "buildings": 15293,
+    "overtureAdded": 0,
+    "overtureEnriched": 0,
+    "triangles": 205130,
+    "roads": 14238,
+    "crossings": 152,
+    "signals": 653,
+    "signs": 1193,
+    "water": 253,
+    "greens": 836,
+    "trees": 140535,
+    "pois": 10116,
+    "buildingsLabeled": 6338,
+    "busStops": 1622,
+    "metroStops": 109,
+    "compounds": 550,
+    "shopsLabeled": 1131
+  },
+  "heightCounts": {
+    "raster": 14240,
+    "default": 919,
+    "levels": 127,
+    "tag": 7
+  },
+  "roofCounts": {
+    "flat": 13404,
+    "hipped": 1889
+  },
+  "terrainMin": -0.2,
+  "terrainMax": 38.0,
+  "totalBytes": 387166714,
+  "totalMB": 369.2,
+  "buildingChunks": [
+    {
+      "file": "buildings/b-0-1.glb.gz",
+      "gx": 0,
+      "gz": 1,
+      "x": -9000.0,
+      "z": -5400.0,
+      "triangles": 10471,
+      "bytes": 69449
+    },
+    {
+      "file": "buildings/b-0-2.glb.gz",
+      "gx": 0,
+      "gz": 2,
+      "x": -9000.0,
+      "z": -1800.0,
+      "triangles": 4403,
+      "bytes": 29488
+    },
+    {
+      "file": "buildings/b-0-3.glb.gz",
+      "gx": 0,
+      "gz": 3,
+      "x": -9000.0,
+      "z": 1800.0,
+      "triangles": 4523,
+      "bytes": 30485
+    },
+    {
+      "file": "buildings/b-0-4.glb.gz",
+      "gx": 0,
+      "gz": 4,
+      "x": -9000.0,
+      "z": 5400.0,
+      "triangles": 464,
+      "bytes": 3549
+    },
+    {
+      "file": "buildings/b-1-0.glb.gz",
+      "gx": 1,
+      "gz": 0,
+      "x": -5400.0,
+      "z": -9000.0,
+      "triangles": 6500,
+      "bytes": 42695
+    },
+    {
+      "file": "buildings/b-1-1.glb.gz",
+      "gx": 1,
+      "gz": 1,
+      "x": -5400.0,
+      "z": -5400.0,
+      "triangles": 12621,
+      "bytes": 84378
+    },
+    {
+      "file": "buildings/b-1-2.glb.gz",
+      "gx": 1,
+      "gz": 2,
+      "x": -5400.0,
+      "z": -1800.0,
+      "triangles": 521,
+      "bytes": 4112
+    },
+    {
+      "file": "buildings/b-1-3.glb.gz",
+      "gx": 1,
+      "gz": 3,
+      "x": -5400.0,
+      "z": 1800.0,
+      "triangles": 7611,
+      "bytes": 51069
+    },
+    {
+      "file": "buildings/b-1-4.glb.gz",
+      "gx": 1,
+      "gz": 4,
+      "x": -5400.0,
+      "z": 5400.0,
+      "triangles": 12341,
+      "bytes": 77986
+    },
+    {
+      "file": "buildings/b-1-5.glb.gz",
+      "gx": 1,
+      "gz": 5,
+      "x": -5400.0,
+      "z": 9000.0,
+      "triangles": 450,
+      "bytes": 3478
+    },
+    {
+      "file": "buildings/b-2-0.glb.gz",
+      "gx": 2,
+      "gz": 0,
+      "x": -1800.0,
+      "z": -9000.0,
+      "triangles": 7814,
+      "bytes": 52383
+    },
+    {
+      "file": "buildings/b-2-1.glb.gz",
+      "gx": 2,
+      "gz": 1,
+      "x": -1800.0,
+      "z": -5400.0,
+      "triangles": 50488,
+      "bytes": 322370
+    },
+    {
+      "file": "buildings/b-2-2.glb.gz",
+      "gx": 2,
+      "gz": 2,
+      "x": -1800.0,
+      "z": -1800.0,
+      "triangles": 11089,
+      "bytes": 73304
+    },
+    {
+      "file": "buildings/b-2-3.glb.gz",
+      "gx": 2,
+      "gz": 3,
+      "x": -1800.0,
+      "z": 1800.0,
+      "triangles": 1446,
+      "bytes": 10240
+    },
+    {
+      "file": "buildings/b-2-4.glb.gz",
+      "gx": 2,
+      "gz": 4,
+      "x": -1800.0,
+      "z": 5400.0,
+      "triangles": 1771,
+      "bytes": 12307
+    },
+    {
+      "file": "buildings/b-2-5.glb.gz",
+      "gx": 2,
+      "gz": 5,
+      "x": -1800.0,
+      "z": 9000.0,
+      "triangles": 360,
+      "bytes": 2996
+    },
+    {
+      "file": "buildings/b-3-0.glb.gz",
+      "gx": 3,
+      "gz": 0,
+      "x": 1800.0,
+      "z": -9000.0,
+      "triangles": 1835,
+      "bytes": 12707
+    },
+    {
+      "file": "buildings/b-3-1.glb.gz",
+      "gx": 3,
+      "gz": 1,
+      "x": 1800.0,
+      "z": -5400.0,
+      "triangles": 8108,
+      "bytes": 54814
+    },
+    {
+      "file": "buildings/b-3-2.glb.gz",
+      "gx": 3,
+      "gz": 2,
+      "x": 1800.0,
+      "z": -1800.0,
+      "triangles": 10758,
+      "bytes": 71128
+    },
+    {
+      "file": "buildings/b-3-3.glb.gz",
+      "gx": 3,
+      "gz": 3,
+      "x": 1800.0,
+      "z": 1800.0,
+      "triangles": 5699,
+      "bytes": 38074
+    },
+    {
+      "file": "buildings/b-3-4.glb.gz",
+      "gx": 3,
+      "gz": 4,
+      "x": 1800.0,
+      "z": 5400.0,
+      "triangles": 4880,
+      "bytes": 32719
+    },
+    {
+      "file": "buildings/b-3-5.glb.gz",
+      "gx": 3,
+      "gz": 5,
+      "x": 1800.0,
+      "z": 9000.0,
+      "triangles": 886,
+      "bytes": 6378
+    },
+    {
+      "file": "buildings/b-4-0.glb.gz",
+      "gx": 4,
+      "gz": 0,
+      "x": 5400.0,
+      "z": -9000.0,
+      "triangles": 86,
+      "bytes": 1096
+    },
+    {
+      "file": "buildings/b-4-1.glb.gz",
+      "gx": 4,
+      "gz": 1,
+      "x": 5400.0,
+      "z": -5400.0,
+      "triangles": 9133,
+      "bytes": 58608
+    },
+    {
+      "file": "buildings/b-4-2.glb.gz",
+      "gx": 4,
+      "gz": 2,
+      "x": 5400.0,
+      "z": -1800.0,
+      "triangles": 3677,
+      "bytes": 24439
+    },
+    {
+      "file": "buildings/b-4-3.glb.gz",
+      "gx": 4,
+      "gz": 3,
+      "x": 5400.0,
+      "z": 1800.0,
+      "triangles": 260,
+      "bytes": 2300
+    },
+    {
+      "file": "buildings/b-4-4.glb.gz",
+      "gx": 4,
+      "gz": 4,
+      "x": 5400.0,
+      "z": 5400.0,
+      "triangles": 15987,
+      "bytes": 102965
+    },
+    {
+      "file": "buildings/b-4-5.glb.gz",
+      "gx": 4,
+      "gz": 5,
+      "x": 5400.0,
+      "z": 9000.0,
+      "triangles": 4671,
+      "bytes": 30123
+    },
+    {
+      "file": "buildings/b-5-1.glb.gz",
+      "gx": 5,
+      "gz": 1,
+      "x": 9000.0,
+      "z": -5400.0,
+      "triangles": 2467,
+      "bytes": 16769
+    },
+    {
+      "file": "buildings/b-5-2.glb.gz",
+      "gx": 5,
+      "gz": 2,
+      "x": 9000.0,
+      "z": -1800.0,
+      "triangles": 2893,
+      "bytes": 19228
+    },
+    {
+      "file": "buildings/b-5-3.glb.gz",
+      "gx": 5,
+      "gz": 3,
+      "x": 9000.0,
+      "z": 1800.0,
+      "triangles": 495,
+      "bytes": 3717
+    },
+    {
+      "file": "buildings/b-5-4.glb.gz",
+      "gx": 5,
+      "gz": 4,
+      "x": 9000.0,
+      "z": 5400.0,
+      "triangles": 422,
+      "bytes": 3315
+    }
+  ],
+  "streetChunks": [
+    {
+      "file": "streets/s-0-1.json.gz",
+      "gx": 0,
+      "gz": 1,
+      "x": -9000.0,
+      "z": -5400.0,
+      "bytes": 36316
+    },
+    {
+      "file": "streets/s-0-2.json.gz",
+      "gx": 0,
+      "gz": 2,
+      "x": -9000.0,
+      "z": -1800.0,
+      "bytes": 53246
+    },
+    {
+      "file": "streets/s-0-3.json.gz",
+      "gx": 0,
+      "gz": 3,
+      "x": -9000.0,
+      "z": 1800.0,
+      "bytes": 81873
+    },
+    {
+      "file": "streets/s-0-4.json.gz",
+      "gx": 0,
+      "gz": 4,
+      "x": -9000.0,
+      "z": 5400.0,
+      "bytes": 28524
+    },
+    {
+      "file": "streets/s-0-5.json.gz",
+      "gx": 0,
+      "gz": 5,
+      "x": -9000.0,
+      "z": 9000.0,
+      "bytes": 648
+    },
+    {
+      "file": "streets/s-1-0.json.gz",
+      "gx": 1,
+      "gz": 0,
+      "x": -5400.0,
+      "z": -9000.0,
+      "bytes": 30514
+    },
+    {
+      "file": "streets/s-1-1.json.gz",
+      "gx": 1,
+      "gz": 1,
+      "x": -5400.0,
+      "z": -5400.0,
+      "bytes": 77304
+    },
+    {
+      "file": "streets/s-1-2.json.gz",
+      "gx": 1,
+      "gz": 2,
+      "x": -5400.0,
+      "z": -1800.0,
+      "bytes": 42756
+    },
+    {
+      "file": "streets/s-1-3.json.gz",
+      "gx": 1,
+      "gz": 3,
+      "x": -5400.0,
+      "z": 1800.0,
+      "bytes": 56118
+    },
+    {
+      "file": "streets/s-1-4.json.gz",
+      "gx": 1,
+      "gz": 4,
+      "x": -5400.0,
+      "z": 5400.0,
+      "bytes": 68116
+    },
+    {
+      "file": "streets/s-1-5.json.gz",
+      "gx": 1,
+      "gz": 5,
+      "x": -5400.0,
+      "z": 9000.0,
+      "bytes": 17601
+    },
+    {
+      "file": "streets/s-2-0.json.gz",
+      "gx": 2,
+      "gz": 0,
+      "x": -1800.0,
+      "z": -9000.0,
+      "bytes": 61601
+    },
+    {
+      "file": "streets/s-2-1.json.gz",
+      "gx": 2,
+      "gz": 1,
+      "x": -1800.0,
+      "z": -5400.0,
+      "bytes": 122658
+    },
+    {
+      "file": "streets/s-2-2.json.gz",
+      "gx": 2,
+      "gz": 2,
+      "x": -1800.0,
+      "z": -1800.0,
+      "bytes": 61343
+    },
+    {
+      "file": "streets/s-2-3.json.gz",
+      "gx": 2,
+      "gz": 3,
+      "x": -1800.0,
+      "z": 1800.0,
+      "bytes": 42993
+    },
+    {
+      "file": "streets/s-2-4.json.gz",
+      "gx": 2,
+      "gz": 4,
+      "x": -1800.0,
+      "z": 5400.0,
+      "bytes": 43857
+    },
+    {
+      "file": "streets/s-2-5.json.gz",
+      "gx": 2,
+      "gz": 5,
+      "x": -1800.0,
+      "z": 9000.0,
+      "bytes": 39516
+    },
+    {
+      "file": "streets/s-3-0.json.gz",
+      "gx": 3,
+      "gz": 0,
+      "x": 1800.0,
+      "z": -9000.0,
+      "bytes": 54838
+    },
+    {
+      "file": "streets/s-3-1.json.gz",
+      "gx": 3,
+      "gz": 1,
+      "x": 1800.0,
+      "z": -5400.0,
+      "bytes": 65604
+    },
+    {
+      "file": "streets/s-3-2.json.gz",
+      "gx": 3,
+      "gz": 2,
+      "x": 1800.0,
+      "z": -1800.0,
+      "bytes": 66885
+    },
+    {
+      "file": "streets/s-3-3.json.gz",
+      "gx": 3,
+      "gz": 3,
+      "x": 1800.0,
+      "z": 1800.0,
+      "bytes": 66743
+    },
+    {
+      "file": "streets/s-3-4.json.gz",
+      "gx": 3,
+      "gz": 4,
+      "x": 1800.0,
+      "z": 5400.0,
+      "bytes": 51787
+    },
+    {
+      "file": "streets/s-3-5.json.gz",
+      "gx": 3,
+      "gz": 5,
+      "x": 1800.0,
+      "z": 9000.0,
+      "bytes": 31161
+    },
+    {
+      "file": "streets/s-4-0.json.gz",
+      "gx": 4,
+      "gz": 0,
+      "x": 5400.0,
+      "z": -9000.0,
+      "bytes": 20938
+    },
+    {
+      "file": "streets/s-4-1.json.gz",
+      "gx": 4,
+      "gz": 1,
+      "x": 5400.0,
+      "z": -5400.0,
+      "bytes": 90222
+    },
+    {
+      "file": "streets/s-4-2.json.gz",
+      "gx": 4,
+      "gz": 2,
+      "x": 5400.0,
+      "z": -1800.0,
+      "bytes": 59278
+    },
+    {
+      "file": "streets/s-4-3.json.gz",
+      "gx": 4,
+      "gz": 3,
+      "x": 5400.0,
+      "z": 1800.0,
+      "bytes": 45076
+    },
+    {
+      "file": "streets/s-4-4.json.gz",
+      "gx": 4,
+      "gz": 4,
+      "x": 5400.0,
+      "z": 5400.0,
+      "bytes": 61810
+    },
+    {
+      "file": "streets/s-4-5.json.gz",
+      "gx": 4,
+      "gz": 5,
+      "x": 5400.0,
+      "z": 9000.0,
+      "bytes": 19121
+    },
+    {
+      "file": "streets/s-5-0.json.gz",
+      "gx": 5,
+      "gz": 0,
+      "x": 9000.0,
+      "z": -9000.0,
+      "bytes": 1640
+    },
+    {
+      "file": "streets/s-5-1.json.gz",
+      "gx": 5,
+      "gz": 1,
+      "x": 9000.0,
+      "z": -5400.0,
+      "bytes": 38740
+    },
+    {
+      "file": "streets/s-5-2.json.gz",
+      "gx": 5,
+      "gz": 2,
+      "x": 9000.0,
+      "z": -1800.0,
+      "bytes": 34521
+    },
+    {
+      "file": "streets/s-5-3.json.gz",
+      "gx": 5,
+      "gz": 3,
+      "x": 9000.0,
+      "z": 1800.0,
+      "bytes": 37462
+    },
+    {
+      "file": "streets/s-5-4.json.gz",
+      "gx": 5,
+      "gz": 4,
+      "x": 9000.0,
+      "z": 5400.0,
+      "bytes": 20325
+    },
+    {
+      "file": "streets/s-5-5.json.gz",
+      "gx": 5,
+      "gz": 5,
+      "x": 9000.0,
+      "z": 9000.0,
+      "bytes": 201
+    }
+  ],
+  "files": [
+    {
+      "path": "preview.webp",
+      "bytes": 62338
+    },
+    {
+      "path": "terrain.i16.gz",
+      "bytes": 404280
+    },
+    {
+      "path": "satellite_10km.webp",
+      "bytes": 1711006
+    },
+    {
+      "path": "core_hires.webp",
+      "bytes": 2505046
+    },
+    {
+      "path": "buildings/b-0-1.glb.gz",
+      "bytes": 69449
+    },
+    {
+      "path": "buildings/b-0-2.glb.gz",
+      "bytes": 29488
+    },
+    {
+      "path": "buildings/b-0-3.glb.gz",
+      "bytes": 30485
+    },
+    {
+      "path": "buildings/b-0-4.glb.gz",
+      "bytes": 3549
+    },
+    {
+      "path": "buildings/b-1-0.glb.gz",
+      "bytes": 42695
+    },
+    {
+      "path": "buildings/b-1-1.glb.gz",
+      "bytes": 84378
+    },
+    {
+      "path": "buildings/b-1-2.glb.gz",
+      "bytes": 4112
+    },
+    {
+      "path": "buildings/b-1-3.glb.gz",
+      "bytes": 51069
+    },
+    {
+      "path": "buildings/b-1-4.glb.gz",
+      "bytes": 77986
+    },
+    {
+      "path": "buildings/b-1-5.glb.gz",
+      "bytes": 3478
+    },
+    {
+      "path": "buildings/b-2-0.glb.gz",
+      "bytes": 52383
+    },
+    {
+      "path": "buildings/b-2-1.glb.gz",
+      "bytes": 322370
+    },
+    {
+      "path": "buildings/b-2-2.glb.gz",
+      "bytes": 73304
+    },
+    {
+      "path": "buildings/b-2-3.glb.gz",
+      "bytes": 10240
+    },
+    {
+      "path": "buildings/b-2-4.glb.gz",
+      "bytes": 12307
+    },
+    {
+      "path": "buildings/b-2-5.glb.gz",
+      "bytes": 2996
+    },
+    {
+      "path": "buildings/b-3-0.glb.gz",
+      "bytes": 12707
+    },
+    {
+      "path": "buildings/b-3-1.glb.gz",
+      "bytes": 54814
+    },
+    {
+      "path": "buildings/b-3-2.glb.gz",
+      "bytes": 71128
+    },
+    {
+      "path": "buildings/b-3-3.glb.gz",
+      "bytes": 38074
+    },
+    {
+      "path": "buildings/b-3-4.glb.gz",
+      "bytes": 32719
+    },
+    {
+      "path": "buildings/b-3-5.glb.gz",
+      "bytes": 6378
+    },
+    {
+      "path": "buildings/b-4-0.glb.gz",
+      "bytes": 1096
+    },
+    {
+      "path": "buildings/b-4-1.glb.gz",
+      "bytes": 58608
+    },
+    {
+      "path": "buildings/b-4-2.glb.gz",
+      "bytes": 24439
+    },
+    {
+      "path": "buildings/b-4-3.glb.gz",
+      "bytes": 2300
+    },
+    {
+      "path": "buildings/b-4-4.glb.gz",
+      "bytes": 102965
+    },
+    {
+      "path": "buildings/b-4-5.glb.gz",
+      "bytes": 30123
+    },
+    {
+      "path": "buildings/b-5-1.glb.gz",
+      "bytes": 16769
+    },
+    {
+      "path": "buildings/b-5-2.glb.gz",
+      "bytes": 19228
+    },
+    {
+      "path": "buildings/b-5-3.glb.gz",
+      "bytes": 3717
+    },
+    {
+      "path": "buildings/b-5-4.glb.gz",
+      "bytes": 3315
+    },
+    {
+      "path": "streets/s-0-1.json.gz",
+      "bytes": 36316
+    },
+    {
+      "path": "streets/s-0-2.json.gz",
+      "bytes": 53246
+    },
+    {
+      "path": "streets/s-0-3.json.gz",
+      "bytes": 81873
+    },
+    {
+      "path": "streets/s-0-4.json.gz",
+      "bytes": 28524
+    },
+    {
+      "path": "streets/s-0-5.json.gz",
+      "bytes": 648
+    },
+    {
+      "path": "streets/s-1-0.json.gz",
+      "bytes": 30514
+    },
+    {
+      "path": "streets/s-1-1.json.gz",
+      "bytes": 77304
+    },
+    {
+      "path": "streets/s-1-2.json.gz",
+      "bytes": 42756
+    },
+    {
+      "path": "streets/s-1-3.json.gz",
+      "bytes": 56118
+    },
+    {
+      "path": "streets/s-1-4.json.gz",
+      "bytes": 68116
+    },
+    {
+      "path": "streets/s-1-5.json.gz",
+      "bytes": 17601
+    },
+    {
+      "path": "streets/s-2-0.json.gz",
+      "bytes": 61601
+    },
+    {
+      "path": "streets/s-2-1.json.gz",
+      "bytes": 122658
+    },
+    {
+      "path": "streets/s-2-2.json.gz",
+      "bytes": 61343
+    },
+    {
+      "path": "streets/s-2-3.json.gz",
+      "bytes": 42993
+    },
+    {
+      "path": "streets/s-2-4.json.gz",
+      "bytes": 43857
+    },
+    {
+      "path": "streets/s-2-5.json.gz",
+      "bytes": 39516
+    },
+    {
+      "path": "streets/s-3-0.json.gz",
+      "bytes": 54838
+    },
+    {
+      "path": "streets/s-3-1.json.gz",
+      "bytes": 65604
+    },
+    {
+      "path": "streets/s-3-2.json.gz",
+      "bytes": 66885
+    },
+    {
+      "path": "streets/s-3-3.json.gz",
+      "bytes": 67487
+    },
+    {
+      "path": "streets/s-3-4.json.gz",
+      "bytes": 51787
+    },
+    {
+      "path": "streets/s-3-5.json.gz",
+      "bytes": 31161
+    },
+    {
+      "path": "streets/s-4-0.json.gz",
+      "bytes": 20938
+    },
+    {
+      "path": "streets/s-4-1.json.gz",
+      "bytes": 90222
+    },
+    {
+      "path": "streets/s-4-2.json.gz",
+      "bytes": 59278
+    },
+    {
+      "path": "streets/s-4-3.json.gz",
+      "bytes": 45076
+    },
+    {
+      "path": "streets/s-4-4.json.gz",
+      "bytes": 61810
+    },
+    {
+      "path": "streets/s-4-5.json.gz",
+      "bytes": 19121
+    },
+    {
+      "path": "streets/s-5-0.json.gz",
+      "bytes": 1640
+    },
+    {
+      "path": "streets/s-5-1.json.gz",
+      "bytes": 38740
+    },
+    {
+      "path": "streets/s-5-2.json.gz",
+      "bytes": 34521
+    },
+    {
+      "path": "streets/s-5-3.json.gz",
+      "bytes": 37462
+    },
+    {
+      "path": "streets/s-5-4.json.gz",
+      "bytes": 20325
+    },
+    {
+      "path": "streets/s-5-5.json.gz",
+      "bytes": 201
+    },
+    {
+      "path": "annotations.json.gz",
+      "bytes": 128769
+    },
+    {
+      "path": "blender_5km/manifest.json",
+      "bytes": 2821301
+    },
+    {
+      "path": "blender_5km/plan2d.json.gz",
+      "bytes": 262097
+    },
+    {
+      "path": "blender_5km/chunk_0_0.glb",
+      "bytes": 14440580
+    },
+    {
+      "path": "blender_5km/chunk_1_0.glb",
+      "bytes": 21322704
+    },
+    {
+      "path": "blender_5km/chunk_2_0.glb",
+      "bytes": 20096292
+    },
+    {
+      "path": "blender_5km/chunk_3_0.glb",
+      "bytes": 15530032
+    },
+    {
+      "path": "blender_5km/chunk_4_0.glb",
+      "bytes": 12098492
+    },
+    {
+      "path": "blender_5km/chunk_0_1.glb",
+      "bytes": 12012700
+    },
+    {
+      "path": "blender_5km/chunk_1_1.glb",
+      "bytes": 15928912
+    },
+    {
+      "path": "blender_5km/chunk_2_1.glb",
+      "bytes": 22766848
+    },
+    {
+      "path": "blender_5km/chunk_3_1.glb",
+      "bytes": 21169040
+    },
+    {
+      "path": "blender_5km/chunk_4_1.glb",
+      "bytes": 13089320
+    },
+    {
+      "path": "blender_5km/chunk_0_2.glb",
+      "bytes": 9389800
+    },
+    {
+      "path": "blender_5km/chunk_1_2.glb",
+      "bytes": 8029068
+    },
+    {
+      "path": "blender_5km/chunk_2_2.glb",
+      "bytes": 34492224
+    },
+    {
+      "path": "blender_5km/chunk_3_2.glb",
+      "bytes": 15782428
+    },
+    {
+      "path": "blender_5km/chunk_4_2.glb",
+      "bytes": 9718420
+    },
+    {
+      "path": "blender_5km/chunk_0_3.glb",
+      "bytes": 10026164
+    },
+    {
+      "path": "blender_5km/chunk_1_3.glb",
+      "bytes": 13734884
+    },
+    {
+      "path": "blender_5km/chunk_2_3.glb",
+      "bytes": 19582352
+    },
+    {
+      "path": "blender_5km/chunk_3_3.glb",
+      "bytes": 19001532
+    },
+    {
+      "path": "blender_5km/chunk_4_3.glb",
+      "bytes": 11811004
+    },
+    {
+      "path": "blender_5km/chunk_0_4.glb",
+      "bytes": 10299048
+    },
+    {
+      "path": "blender_5km/chunk_1_4.glb",
+      "bytes": 10535668
+    },
+    {
+      "path": "blender_5km/chunk_2_4.glb",
+      "bytes": 12219772
+    },
+    {
+      "path": "blender_5km/chunk_3_4.glb",
+      "bytes": 13158096
+    },
+    {
+      "path": "blender_5km/chunk_4_4.glb",
+      "bytes": 10055748
+    }
+  ],
+  "annotationsFile": "annotations.json.gz",
+  "blender5km": {
+    "manifestFile": "blender_5km/manifest.json",
+    "center": {
+      "name": "瑞和苑东门",
+      "x": 309.3,
+      "z": 0.9,
+      "lon": 121.587729,
+      "lat": 31.0879,
+      "gateArch": {
+        "x": 299.5,
+        "z": -2.2
+      }
+    },
+    "grid": {
+      "n": 5,
+      "tileMeters": 2000.0,
+      "radiusMeters": 5000.0,
+      "xMin": -4690.7,
+      "xMax": 5309.3,
+      "zMin": -4999.1,
+      "zMax": 5000.9
+    },
+    "totalMB": 358.86,
+    "totalTriangles": 3487082
+  }
+}

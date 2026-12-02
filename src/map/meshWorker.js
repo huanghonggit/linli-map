@@ -12,11 +12,13 @@ self.onmessage = async (event) => {
         positions: decoded.positions,
         indices: decoded.indices,
         limits: decoded.limits,
+        bldgMeta: decoded.bldgMeta,
       },
       [
         decoded.positions.buffer,
         decoded.indices.buffer,
         decoded.limits.buffer,
+        decoded.bldgMeta.buffer,
       ],
     );
   } catch (err) {

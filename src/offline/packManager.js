@@ -106,14 +106,37 @@ export function findPackForCenter(packs, point) {
 export async function fetchPackResource(path, signal) {
   const url = resolveAssetUrl(path);
   const cache = await openPackCache();
+  const isMutableAnnotation =
+    path.endsWith("/annotations.json.gz") ||
+    path.endsWith("/pack.json") ||
+    path.includes("/streets/");
+
+  let hit = null;
   if (cache) {
     try {
-      const hit = await cache.match(url);
-      if (hit) return hit;
+      hit = await cache.match(url);
     } catch {
       /* ignore cache read error */
     }
   }
+
+  // Lightweight annotation/street metadata: prefer fresh server data when online so updated building numbers
+  // reach users even with an older downloaded pack, refreshing their existing cache in-place (never auto-caching).
+  if (isMutableAnnotation && (typeof navigator === "undefined" || navigator.onLine !== false)) {
+    try {
+      const res = await fetch(url, { signal, cache: "no-cache" });
+      if (res.ok) {
+        if (cache && hit) {
+          cache.put(url, res.clone()).catch(() => {});
+        }
+        return res;
+      }
+    } catch (err) {
+      if (signal?.aborted) throw err;
+    }
+  }
+
+  if (hit) return hit;
   const res = await fetch(url, { signal, cache: "no-cache" });
   if (!res.ok) throw Error(`离线空间资源加载失败 (${res.status})`);
   return res;

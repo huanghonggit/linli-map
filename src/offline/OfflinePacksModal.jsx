@@ -135,7 +135,12 @@ export default function OfflinePacksModal({
                   />
                   <div className="pack-info">
                     <div className="pack-title-row">
-                      <strong>{pack.name}</strong>
+                      <div className="pack-title-group">
+                        <strong>{pack.name}</strong>
+                        {isCurrent && (
+                          <span className="pack-current-tag">当前区域</span>
+                        )}
+                      </div>
                       <span className="pack-size-badge">
                         {pack.totalMB} MB · 半径 {pack.radiusKm} 公里
                       </span>
@@ -143,22 +148,29 @@ export default function OfflinePacksModal({
                     <p className="pack-stats">
                       楼宇 {(st.buildings || 0).toLocaleString()} 栋 · 道路{" "}
                       {(st.roads || 0).toLocaleString()} 条 · 红绿灯{" "}
-                      {st.signals || 0} 处 · 斑马线 {st.crossings || 0} 处 ·
-                      路口路牌 {st.signs || 0} 块 · 地标/车站{" "}
+                      {(st.signals || 0).toLocaleString()} 处 · 斑马线{" "}
+                      {(st.crossings || 0).toLocaleString()} 处 · 路口路牌{" "}
+                      {(st.signs || 0).toLocaleString()} 块 · 地标/车站{" "}
                       {(st.pois || 0).toLocaleString()} 处
                     </p>
-                    <div className="pack-sources">
-                      {(pack.sources || []).slice(0, 3).map((src, i) => (
-                        <span key={i}>{src.split(" (")[0]}</span>
-                      ))}
-                    </div>
+                    <p className="pack-sources">
+                      数据来源：
+                      {(pack.sources || [])
+                        .slice(0, 3)
+                        .map((src) => src.split(" (")[0])
+                        .join(" · ")}
+                    </p>
                   </div>
                 </div>
 
                 {isDownloading && progress && (
                   <div className="pack-progress">
                     <div className="pack-progress-bar">
-                      <i style={{ width: `${progress.percent}%` }} />
+                      <i
+                        style={{
+                          transform: `scaleX(${Math.max(0, Math.min(1, progress.percent / 100))})`,
+                        }}
+                      />
                     </div>
                     <div className="pack-progress-meta">
                       <span>

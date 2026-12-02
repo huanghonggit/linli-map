@@ -45,6 +45,24 @@ const TABS = [
   ["logs", "审计日志", FileText],
 ];
 
+const ACTION_LABELS = {
+  "auth.login": "账号登录",
+  "auth.register": "新用户注册",
+  "auth.password": "修改密码",
+  "auth.delete": "注销账号",
+  "user.create": "创建用户",
+  "user.update": "更新用户",
+  "user.delete": "删除用户",
+  "user.reset_password": "重置密码",
+  "landmark.create": "发布公共地标",
+  "landmark.update": "更新公共地标",
+  "landmark.delete": "删除公共地标",
+  "announcement.create": "发布社区公告",
+  "announcement.update": "更新社区公告",
+  "announcement.delete": "删除社区公告",
+  "settings.update": "修改系统设置",
+};
+
 export default function AdminDashboard({
   currentUser,
   currentCenter,
@@ -390,13 +408,10 @@ export default function AdminDashboard({
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th>区域</th>
-                  <th>半径</th>
-                  <th>LoD</th>
-                  <th>建筑数</th>
-                  <th>三角面</th>
-                  <th>影像日期</th>
-                  <th>体积</th>
+                  <th>建模区域与范围</th>
+                  <th className="num-col">建筑与面数</th>
+                  <th className="num-col">影像日期</th>
+                  <th className="num-col">体积</th>
                 </tr>
               </thead>
               <tbody>
@@ -404,14 +419,18 @@ export default function AdminDashboard({
                   <tr key={m.id}>
                     <td>
                       <strong>{m.name}</strong>
-                      <small className="cell-sub">{m.id}</small>
+                      <small className="cell-sub">
+                        半径 {m.radiusKm} 公里 · 细节等级 LoD{m.lod}
+                      </small>
                     </td>
-                    <td>{m.radiusKm} km</td>
-                    <td>LoD{m.lod}</td>
-                    <td>{m.buildingsTotal.toLocaleString()}</td>
-                    <td>{m.triangles.toLocaleString()}</td>
-                    <td>{m.imageDate || "-"}</td>
-                    <td>{m.sizeMB} MB</td>
+                    <td className="num-col">
+                      <strong>{m.buildingsTotal.toLocaleString()} 栋</strong>
+                      <small className="cell-sub">
+                        {m.triangles.toLocaleString()} 三角面
+                      </small>
+                    </td>
+                    <td className="num-col">{m.imageDate || "—"}</td>
+                    <td className="num-col">{m.sizeMB} MB</td>
                   </tr>
                 ))}
               </tbody>
@@ -844,20 +863,25 @@ export default function AdminDashboard({
               <thead>
                 <tr>
                   <th>时间</th>
-                  <th>操作人</th>
-                  <th>动作</th>
-                  <th>目标</th>
-                  <th>详情</th>
+                  <th>操作人与动作</th>
+                  <th>目标对象</th>
+                  <th>补充说明</th>
                 </tr>
               </thead>
               <tbody>
                 {logs.map((l) => (
                   <tr key={l.id}>
-                    <td>{l.createdAt.replace("T", " ").slice(0, 19)}</td>
-                    <td>{l.actorName}</td>
-                    <td><code>{l.action}</code></td>
-                    <td>{l.target}</td>
-                    <td>{l.detail || l.ip}</td>
+                    <td className="num-col">
+                      {l.createdAt.replace("T", " ").slice(0, 19)}
+                    </td>
+                    <td>
+                      <strong>{l.actorName}</strong>
+                      <small className="cell-sub">
+                        {ACTION_LABELS[l.action] || l.action}
+                      </small>
+                    </td>
+                    <td>{l.target || "—"}</td>
+                    <td>{l.detail || l.ip || "—"}</td>
                   </tr>
                 ))}
               </tbody>

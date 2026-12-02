@@ -238,7 +238,7 @@ export async function globeMap(container, initial, cb, signal) {
       requestRenderMode: true,
       maximumRenderTimeChange: Infinity,
       useBrowserRecommendedResolution: true,
-      msaaSamples: 2,
+      msaaSamples: 1,
       contextOptions: {
         webgl: { alpha: false, antialias: true, powerPreference: "high-performance" },
       },
@@ -249,20 +249,21 @@ export async function globeMap(container, initial, cb, signal) {
   }
   const scene = viewer.scene,
     camera = viewer.camera;
+  const REST_SSE = 2.0;
+  const MOVE_SSE = 3.6;
   function updateResolution() {
-    // Use native pixels where possible and bound GPU work on large, high-density displays.
+    // Cap pixel fill rate smoothly at 1.5x / 2.0M px so 3D Globe stays silky on HiDPI & integrated GPUs.
     const cssPixels = Math.max(
       1,
       container.clientWidth * container.clientHeight,
     );
     const density = Math.min(
       window.devicePixelRatio || 1,
-      3,
-      Math.sqrt(3_200_000 / cssPixels),
+      1.5,
+      Math.sqrt(2_000_000 / cssPixels),
     );
     viewer.resolutionScale = density;
-    // Cesium normalizes terrain screen error by pixel ratio, so a larger canvas alone won't fetch finer imagery.
-    scene.globe.maximumScreenSpaceError = Math.max(0.5, 1.15 / density);
+    scene.globe.maximumScreenSpaceError = REST_SSE;
   }
   updateResolution();
   scene.globe.baseColor = C.Color.fromCssColorString("#4a6258");
@@ -274,9 +275,9 @@ export async function globeMap(container, initial, cb, signal) {
   scene.globe.depthTestAgainstTerrain = false;
   scene.screenSpaceCameraController.minimumZoomDistance = 55;
   scene.screenSpaceCameraController.maximumZoomDistance = 6500000;
-  scene.globe.loadingDescendantLimit = 64;
-  scene.globe.preloadAncestors = true;
-  scene.globe.tileCacheSize = 256;
+  scene.globe.loadingDescendantLimit = 16;
+  scene.globe.preloadAncestors = false;
+  scene.globe.tileCacheSize = 128;
   viewer.screenSpaceEventHandler.removeInputAction(
     C.ScreenSpaceEventType.LEFT_DOUBLE_CLICK,
   );
@@ -290,11 +291,16 @@ export async function globeMap(container, initial, cb, signal) {
       p.lat,
       (scene.globe.getHeight(cart(p)) || 0) + 3,
     );
-  function at(screen) {
-    const ray = camera.getPickRay(screen);
-    const hit =
-      (ray && scene.globe.pick(ray, scene)) ||
-      camera.pickEllipsoid(screen, scene.globe.ellipsoid);
+  function at(screen, fastEllipsoid = false) {
+    const hit = fastEllipsoid
+      ? camera.pickEllipsoid(screen, scene.globe.ellipsoid)
+      : ((() => {
+          const ray = camera.getPickRay(screen);
+          return (
+            (ray && scene.globe.pick(ray, scene)) ||
+            camera.pickEllipsoid(screen, scene.globe.ellipsoid)
+          );
+        })());
     if (!hit) return null;
     const c = C.Cartographic.fromCartesian(hit);
     return {
@@ -346,6 +352,7 @@ export async function globeMap(container, initial, cb, signal) {
             container.clientWidth / 2,
             container.clientHeight / 2,
           ),
+          true,
         ) || latest
       );
     },
@@ -358,12 +365,14 @@ export async function globeMap(container, initial, cb, signal) {
           container.clientWidth * 0.25,
           container.clientHeight * 0.5,
         ),
+        true,
       );
       const b = at(
         new C.Cartesian2(
           container.clientWidth * 0.75,
           container.clientHeight * 0.5,
         ),
+        true,
       );
       return a && b ? meters(a, b) * 2 : span;
     },
@@ -466,6 +475,8 @@ export async function globeMap(container, initial, cb, signal) {
   let missedImagery = false;
   function startRefinement() {
     missedImagery = false;
+    // Temporarily relax SSE during active camera drag for silky panning, snap sharp on moveEnd
+    scene.globe.maximumScreenSpaceError = MOVE_SSE;
     cb.imagery("loading");
   }
   camera.moveStart.addEventListener(startRefinement);
@@ -493,6 +504,7 @@ export async function globeMap(container, initial, cb, signal) {
   }
   scene.globe.tileLoadProgressEvent.addEventListener(reportGlobeImagery);
   camera.moveEnd.addEventListener(() => {
+    scene.globe.maximumScreenSpaceError = REST_SSE;
     scene.requestRender();
   });
   scene.postRender.addEventListener(reportGlobeImagery);

@@ -106,11 +106,31 @@ export default function RoutePanel({
                 </b>
                 <span>{distanceText(route.distance)}</span>
               </div>
-              <p className="fine">
-                从地图中心出发的预计时间。开始后会按您的位置重新规划。
+              <p className="senior-pace-note">
+                {mode === "foot"
+                  ? `长辈舒缓慢步约 ${Math.max(1, Math.ceil((route.distance || 60) / 60))} 分钟 · 进 VR 可跟着地面绿色箭头先认路`
+                  : "从地图中心出发的预计骑行时间 · 开始后按您所在位置规划"}
               </p>
+              {voice && (
+                <button
+                  type="button"
+                  className="text-btn"
+                  onClick={() => {
+                    const mins =
+                      mode === "foot"
+                        ? Math.max(1, Math.ceil((route.distance || 60) / 60))
+                        : Math.max(1, Math.round(route.duration / 60));
+                    speak(
+                      `前往${target.name}，全程${distanceText(route.distance)}，${mode === "foot" ? "慢步" : "骑行"}大约${mins}分钟。您可以点VR模拟走一遍，跟着地面绿色导航箭头提前认清路口和店铺。`,
+                    );
+                  }}
+                >
+                  <Volume2 size={17} />
+                  语音读路线概览
+                </button>
+              )}
               <details className="turns">
-                <summary>查看沿途步骤</summary>
+                <summary>查看沿途步骤（共 {route.steps.length} 步）</summary>
                 <ol>
                   {route.steps.map((s, i) => (
                     <li key={i}>{s.text}</li>
@@ -226,15 +246,29 @@ export default function RoutePanel({
               </button>
             )
           )}
-          {onEnterAr && (
-            <button
-              type="button"
-              className="secondary wide"
-              onClick={onEnterAr}
-            >
-              <Camera size={18} />
-              打开 AR 实景指路
-            </button>
+          {(onEnterVr || onEnterAr) && (
+            <div className="route-immersive-pair">
+              {onEnterVr && (
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={onEnterVr}
+                >
+                  <Glasses size={18} />
+                  VR 实景箭头看路
+                </button>
+              )}
+              {onEnterAr && (
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={onEnterAr}
+                >
+                  <Camera size={18} />
+                  打开 AR 实景指路
+                </button>
+              )}
+            </div>
           )}
           <button className="secondary wide" onClick={onEnd}>
             结束导航

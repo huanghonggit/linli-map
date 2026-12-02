@@ -83,8 +83,8 @@ function plantings(coords, ground) {
       transform.position.set(px,ground(px,pz)-.1,pz); transform.rotation.y=seed*6.28;
       transform.scale.set(.82+seed*.58,.89+seed*.52,.87+seed*.48);transform.updateMatrix();
       trunk.setMatrixAt(i,transform.matrix);crown.setMatrixAt(i,transform.matrix);
-      tint.setHSL(.228+seed*.038,.26+seed*.12,.32+seed*.10,T.SRGBColorSpace);crown.setColorAt(i,tint);
-      if(i<fringe.count){fringe.setMatrixAt(i,transform.matrix);fringe.setColorAt(i,tint.clone().multiplyScalar(1.6));}
+      tint.setHSL(.262+seed*.032,.24+seed*.08,.22+seed*.08,T.SRGBColorSpace);crown.setColorAt(i,tint);
+      if(i<fringe.count){fringe.setMatrixAt(i,transform.matrix);fringe.setColorAt(i,tint.clone().multiplyScalar(1.25));}
     }
     trunk.instanceMatrix.needsUpdate=crown.instanceMatrix.needsUpdate=true;
     fringe.instanceMatrix.needsUpdate=true;
@@ -99,7 +99,9 @@ export async function createCloseScene({scene,renderer,surface,buildings,ground,
   const [bitmap,trees]=await Promise.all([imageResp.blob().then(blob=>createImageBitmap(blob)),treeResp.arrayBuffer()]);
   if(signal.aborted){bitmap.close();throw new DOMException('Aborted','AbortError');}
   const cover=new T.Texture(bitmap);cover.flipY=false;cover.needsUpdate=true;
-  const modelFloor=groundMaterial(cover),modelWalls=facadeMaterial(),originalFloor=surface.material;
+  const originalFloor=surface.material;
+  const satUniforms=originalFloor?.uniforms;
+  const modelFloor=groundMaterial(cover, satUniforms),modelWalls=facadeMaterial(satUniforms);
   const originalWall=buildings.userData.wall;
   const group=new T.Group();group.visible=false;scene.add(group);
   const sky=new T.HemisphereLight(0xf2f7ff,0xc4ae86,1.32);
@@ -110,8 +112,8 @@ export async function createCloseScene({scene,renderer,surface,buildings,ground,
   const plants=plantings(new Int16Array(trees),ground);
   const labels=createRoadLabels(data.labels,ground);
   group.add(sky,sun,sun.target,plants.group,labels.group);
-  const curb=new T.MeshStandardMaterial({color:0xbcb8ac,side:T.DoubleSide});
-  group.add(roadSurface(data.streets,data.streetWidths,.45,.12,ground,curb),roadSurface(data.streets,data.streetWidths,0,.19,ground,roadMaterial(false)),roadSurface(data.paths,data.pathWidths,0,.23,ground,roadMaterial(true)));
+  const curb=new T.MeshStandardMaterial({color:0x78756e,transparent:true,opacity:0.65,depthWrite:false,side:T.DoubleSide});
+  group.add(roadSurface(data.streets,data.streetWidths,.35,.04,ground,curb),roadSurface(data.streets,data.streetWidths,0,.07,ground,roadMaterial(false)),roadSurface(data.paths,data.pathWidths,0,.09,ground,roadMaterial(true)));
   const originalSky=scene.background;
   let enabled=false;
   function building(mesh){if(enabled){prepareFacade(mesh.geometry);mesh.material=modelWalls;mesh.castShadow=mesh.receiveShadow=true;}}

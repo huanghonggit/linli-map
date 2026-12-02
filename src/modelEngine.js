@@ -28,10 +28,13 @@ async function unpack(url, signal) {
   return gunzipBuffer(await response.arrayBuffer());
 }
 
-function geometryFromDecoded({ positions, indices, limits }) {
+function geometryFromDecoded({ positions, indices, limits, bldgMeta }) {
   const geo = new T.BufferGeometry();
   geo.setAttribute("position", new T.BufferAttribute(positions, 3));
   geo.setAttribute("limits", new T.BufferAttribute(limits, 2));
+  if (bldgMeta) {
+    geo.setAttribute("bldgMeta", new T.BufferAttribute(bldgMeta, 4));
+  }
   geo.setIndex(new T.BufferAttribute(indices, 1));
   geo.computeBoundingSphere();
   return geo;
@@ -205,6 +208,103 @@ export async function modelMap(container, area, cb, signal) {
   const projScreenMatrix = new T.Matrix4();
   const tileProbe = new T.Vector3();
 
+  // Lazy directional sun shadow map for close/mid 3D building views on the main map
+  const mapShadowRT = new T.WebGLRenderTarget(768, 768, {
+    minFilter: T.NearestFilter,
+    magFilter: T.NearestFilter,
+    format: T.RGBAFormat,
+  });
+  const mapShadowCam = new T.OrthographicCamera(-150, 150, 150, -150, 15, 620);
+  const mapShadowDepthMat = new T.MeshDepthMaterial({
+    depthPacking: T.RGBADepthPacking,
+    side: T.FrontSide,
+  });
+  const mapShadowBias = new T.Matrix4().set(
+    0.5, 0, 0, 0.5,
+    0, 0.5, 0, 0.5,
+    0, 0, 0.5, 0.5,
+    0, 0, 0, 1,
+  );
+  let lastShadowTargetX = Infinity;
+  let lastShadowTargetZ = Infinity;
+  let mapShadowDirty = true;
+
+  function syncMapSunShadows() {
+    if (
+      dead ||
+      paused ||
+      !buildings.visible ||
+      closeState === "model" ||
+      currentSpan() > 950 ||
+      buildings.children.length === 0
+    ) {
+      sharedUniforms.shadowReady.value = 0.0;
+      return;
+    }
+    const tx = Math.round(controls.target.x / 6) * 6;
+    const tz = Math.round(controls.target.z / 6) * 6;
+    if (
+      !mapShadowDirty &&
+      Math.hypot(tx - lastShadowTargetX, tz - lastShadowTargetZ) < 42
+    ) {
+      sharedUniforms.shadowReady.value = 1.0;
+      return;
+    }
+    lastShadowTargetX = tx;
+    lastShadowTargetZ = tz;
+    mapShadowDirty = false;
+
+    const ty = ground(tx, tz);
+    const sDir = sharedUniforms.sunDir.value;
+    mapShadowCam.position.set(
+      tx + sDir.x * 230,
+      ty + Math.max(sDir.y, 0.24) * 230,
+      tz + sDir.z * 230,
+    );
+    mapShadowCam.lookAt(tx, ty, tz);
+    mapShadowCam.updateMatrixWorld(true);
+    mapShadowCam.updateProjectionMatrix();
+
+    const pSky = skyDome.visible;
+    const pSurf = surface.visible;
+    const pLines = lines.visible;
+    const pStreets = streets ? streets.visible : false;
+    skyDome.visible = false;
+    surface.visible = false;
+    lines.visible = false;
+    if (streets) streets.visible = false;
+
+    const prevOverride = scene.overrideMaterial;
+    const prevBg = scene.background;
+    const prevRT = renderer.getRenderTarget();
+    const prevClear = renderer.getClearColor(new T.Color());
+    const prevAlpha = renderer.getClearAlpha();
+
+    scene.overrideMaterial = mapShadowDepthMat;
+    scene.background = null;
+    renderer.setRenderTarget(mapShadowRT);
+    renderer.setClearColor(0xffffff, 1);
+    renderer.clear(true, true, false);
+    renderer.render(scene, mapShadowCam);
+
+    renderer.setRenderTarget(prevRT);
+    renderer.setClearColor(prevClear, prevAlpha);
+    scene.overrideMaterial = prevOverride;
+    scene.background = prevBg;
+
+    skyDome.visible = pSky;
+    surface.visible = pSurf;
+    lines.visible = pLines;
+    if (streets) streets.visible = pStreets;
+
+    sharedUniforms.sunShadowMap.value = mapShadowRT.texture;
+    sharedUniforms.sunShadowMatrix.value
+      .copy(mapShadowBias)
+      .multiply(mapShadowCam.projectionMatrix)
+      .multiply(mapShadowCam.matrixWorldInverse);
+    sharedUniforms.shadowReady.value = 1.0;
+  }
+
   let frame = 0;
   let dead = false;
   let detailTimer;
@@ -342,11 +442,13 @@ export async function modelMap(container, area, cb, signal) {
   }
   delete container.dataset.streetDetail;
 
+  let paused = false;
   function render() {
-    if (dead || signal.aborted || frame) return;
+    if (dead || paused || signal.aborted || frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      if (dead) return;
+      if (dead || paused) return;
+      syncMapSunShadows();
       skyDome.position.copy(camera.position);
       renderer.render(scene, camera);
       cb.draw();
@@ -676,6 +778,7 @@ export async function modelMap(container, area, cb, signal) {
     setLighting(presetKey) {
       const applied = applyLightingPreset(sharedUniforms, presetKey);
       currentLighting = applied.id;
+      mapShadowDirty = true;
       if (closeState !== "model") {
         scene.background = applied.fogColor.clone();
       }
@@ -704,13 +807,18 @@ export async function modelMap(container, area, cb, signal) {
     toggleBuildings() {
       showBuildings = !showBuildings;
       buildings.visible = showBuildings && closeState !== "satellite";
+      mapShadowDirty = true;
       renderer.shadowMap.needsUpdate = true;
       render();
       return showBuildings;
     },
     project(p) {
       const { x, z } = project.toLocal(p);
-      cursor.set(x, ground(x, z) + 3, z).project(camera);
+      const lift =
+        buildings.visible && p.type === "building" && Number.isFinite(p.h)
+          ? Math.min(36, Math.max(4, p.h * 0.6))
+          : 3;
+      cursor.set(x, ground(x, z) + lift, z).project(camera);
       return cursor.z > 1 || cursor.z < -1
         ? null
         : {
@@ -799,6 +907,8 @@ export async function modelMap(container, area, cb, signal) {
       for (const m of buildings.children) m.geometry.dispose();
       floorMaterial.dispose();
       wallMaterial.dispose();
+      mapShadowRT.dispose();
+      mapShadowDepthMat.dispose();
       tex.dispose();
       patchTexture?.dispose();
       prevPatchTexture?.dispose();
@@ -859,6 +969,10 @@ export async function modelMap(container, area, cb, signal) {
 
   async function loadBuildings() {
     while (pending.length && !dead && !signal.aborted) {
+      if (paused) {
+        await new Promise((r) => setTimeout(r, 250));
+        continue;
+      }
       pending.sort((a, b) => chunkPriority(a) - chunkPriority(b));
       const tile = pending.shift();
       try {
@@ -870,6 +984,7 @@ export async function modelMap(container, area, cb, signal) {
         const mesh = new T.Mesh(g, wallMaterial);
         buildings.add(mesh);
         closeScene?.building(mesh);
+        mapShadowDirty = true;
         renderer.shadowMap.needsUpdate = true;
         buildingsLoaded++;
         render();
@@ -889,5 +1004,9 @@ export async function modelMap(container, area, cb, signal) {
   void loadBuildings();
 
   requestAnimationFrame(() => requestAnimationFrame(loadFullTexture));
+  api.setPaused = (flag) => {
+    paused = Boolean(flag);
+    if (!paused && !dead) render();
+  };
   return api;
 }

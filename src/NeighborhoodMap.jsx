@@ -34,11 +34,20 @@ import {
   Sun,
   Glasses,
   HardDrive,
+  Map as MapIcon,
+  Search,
 } from "lucide-react";
 import { modelArea, modelPath } from "./modelAreas.js";
 import { flatMap, globeMap } from "./mapEngines.js";
 import { makeGrid, offset, meters, distanceText } from "./geo.js";
 import { types, exampleCenter } from "./data.js";
+import {
+  LABEL_FILTERS,
+  isCompactBuildingNumber,
+  isCompactNamedBuilding,
+  matchesLabelFilter,
+  searchAnnotations,
+} from "./immersive/annotationUtils.js";
 
 const gridLabels = [
   "西北",
@@ -78,6 +87,8 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
     notify,
     activePack,
     activePackInstalled,
+    packAnnotations = [],
+    suspended = false,
     onEnterVr,
     onEnterAr,
     onOpenPacks,
@@ -101,14 +112,18 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
     [mode, setMode] = useState("flat"),
     [unsupported, setUnsupported] = useState(false);
   const area = modelArea(center, radius);
+  const canVector = Boolean(area && activePack);
   const desired =
     wanted === "auto"
       ? area
         ? "model"
         : "globe"
-      : wanted === "model" && !area
-        ? "globe"
-        : wanted;
+      : wanted === "vector" && !canVector
+        ? "flat"
+        : wanted === "model" && !area
+          ? "globe"
+          : wanted;
+  const vectorPackId = desired === "vector" ? activePack?.id || "" : "";
   const [metadata, setMetadata] = useState(null);
   const [closeView, setCloseView] = useState("off");
   const [nearPhoto, setNearPhoto] = useState(null);
@@ -135,7 +150,51 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
   const nearestKey = useRef("");
   const [texture, setTexture] = useState("local"),
     [showBuildings, setShowBuildings] = useState(true),
-    [lighting, setLighting] = useState("day");
+    [lighting, setLighting] = useState("day"),
+    [annFilter, setAnnFilter] = useState("all"),
+    [camFocus, setCamFocus] = useState(() => ({ lat: center.lat, lon: center.lon, range: 2600 })),
+    [bldgSearchOpen, setBldgSearchOpen] = useState(false),
+    [bldgQuery, setBldgQuery] = useState("");
+  const bldgInputRef = useRef(null);
+  const camFocusRef = useRef(camFocus);
+  const camFocusTimer = useRef(null);
+  camFocusRef.current = camFocus;
+  const compactNamedMode = mode === "vector" || camFocus.range <= 1800;
+  useEffect(() => {
+    measureCache.current.clear();
+  }, [compactNamedMode]);
+  useEffect(() => () => clearTimeout(camFocusTimer.current), []);
+  const bldgResults = useMemo(
+    () =>
+      bldgSearchOpen && bldgQuery.trim()
+        ? searchAnnotations(packAnnotations, bldgQuery, center, 8)
+        : [],
+    [bldgSearchOpen, bldgQuery, packAnnotations, center],
+  );
+  const bldgQuickChips = useMemo(() => {
+    if (!bldgSearchOpen || !packAnnotations.length) return [];
+    const seen = new Set();
+    const picks = [];
+    const ranked = packAnnotations
+      .filter(
+        (a) =>
+          a.name &&
+          a.type !== "road" &&
+          (isCompactBuildingNumber(a) ||
+            a.type === "civic" ||
+            a.type === "school" ||
+            isCompactNamedBuilding(a)),
+      )
+      .map((a) => ({ a, d: meters(center, a) }))
+      .sort((x, y) => x.d - y.d);
+    for (const { a } of ranked) {
+      if (seen.has(a.name)) continue;
+      seen.add(a.name);
+      picks.push(a.name);
+      if (picks.length >= 4) break;
+    }
+    return picks;
+  }, [bldgSearchOpen, packAnnotations, center]);
   const lightingCycle = [
     ["day", "晴日"],
     ["golden", "暖阳"],
@@ -152,8 +211,9 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
     flat: "loading",
     globe: "loading",
     model: "loading",
+    vector: "loading",
   });
-  const lastImage = useRef({ flat: "loading", globe: "loading" });
+  const lastImage = useRef({ flat: "loading", globe: "loading", vector: "loading" });
   function reportImagery(engine, status) {
     if (lastImage.current[engine] === status) return;
     lastImage.current[engine] = status;
@@ -188,6 +248,82 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
         : [],
     [grid, center, radius],
   );
+  // Select viewport-aware Amap-style annotations with guaranteed per-bucket proximity quotas
+  // so nearby building numbers (1号楼 / 16幢 / 5-6号), named buildings (大华饭店 / 西湖天地)
+  // and major surface roads (周东南路 / 瑞和路 / 南山路) are NEVER starved by distant POIs.
+  const visibleAnnotations = useMemo(() => {
+    if (!packAnnotations.length || annFilter === "off") return [];
+    const { lat, lon, range } = camFocus;
+    const isClose = mode === "vector" || range <= 1800;
+    const maxDist = Math.max(480, Math.min(4600, range * 0.95));
+    const prioWeight = isClose ? 40 : 140;
+    const bldgBucket = [];
+    const anchorBucket = [];
+    const roadBucket = [];
+    const otherBucket = [];
+
+    for (const a of packAnnotations) {
+      if (!matchesLabelFilter(a.type, annFilter)) continue;
+      if (a.type === "road" && range > 3600) continue;
+      if (a.type === "building" && (a.prio || 2) >= 3 && range > 1200) continue;
+      const d = meters({ lat, lon }, a);
+      if (d > maxDist) continue;
+      const prio = a.prio || 2;
+      const score = d + (prio - 1) * prioWeight;
+
+      if (isCompactBuildingNumber(a)) {
+        bldgBucket.push({ a, score: d });
+      } else if (isCompactNamedBuilding(a)) {
+        bldgBucket.push({ a, score: d + 35 });
+      } else if (
+        a.type === "compound" ||
+        a.type === "civic" ||
+        a.type === "gate" ||
+        a.type === "school" ||
+        a.type === "hospital" ||
+        a.type === "metro" ||
+        a.type === "bus"
+      ) {
+        const bonus =
+          a.type === "compound" || a.type === "civic" || a.type === "gate"
+            ? -85
+            : a.type === "school" || a.type === "hospital"
+              ? -55
+              : -35;
+        anchorBucket.push({ a, score: score + bonus });
+      } else if (a.type === "road") {
+        roadBucket.push({ a, score: d });
+      } else if (a.type === "building") {
+        bldgBucket.push({ a, score: score + 220 });
+      } else {
+        otherBucket.push({ a, score });
+      }
+    }
+
+    bldgBucket.sort((x, y) => x.score - y.score);
+    anchorBucket.sort((x, y) => x.score - y.score);
+    roadBucket.sort((x, y) => x.score - y.score);
+    otherBucket.sort((x, y) => x.score - y.score);
+
+    const anchors = anchorBucket.slice(0, isClose ? 65 : 75);
+    const bldgs = bldgBucket.slice(0, isClose ? 220 : 120);
+    const roads = roadBucket.slice(0, isClose ? 36 : 24);
+    const others = otherBucket.slice(0, isClose ? 30 : 20);
+
+    // Collision priority: key compounds/civic/gates/schools/transit -> closest 12 surface road names
+    // -> exact rooftop building numbers & named buildings -> remaining roads -> general shops
+    return [
+      ...anchors,
+      ...roads.slice(0, 12),
+      ...bldgs,
+      ...roads.slice(12),
+      ...others,
+    ].map((s) => ({
+      ...s.a,
+      _isPackAnn: true,
+    }));
+  }, [packAnnotations, annFilter, camFocus, mode]);
+
   const marks = useMemo(() => {
     const cursor = {
       ...center,
@@ -214,6 +350,26 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
         ),
       ...gridMarks,
     );
+    // Layer Amap annotations with type-aware spatial dedup:
+    // keep identical building numbers (e.g. 5-6号) in neighboring compounds (>45m apart),
+    // while collapsing duplicate school/compound/POI nodes within 220m.
+    const existingIds = new Set(arr.map((p) => p.id));
+    const placedByName = new Map();
+    for (const p of arr) {
+      if (!p.name) continue;
+      if (!placedByName.has(p.name)) placedByName.set(p.name, []);
+      placedByName.get(p.name).push(p);
+    }
+    for (const a of visibleAnnotations) {
+      if (existingIds.has(a.id)) continue;
+      const dedupRadius = a.type === "building" ? 45 : 220;
+      const sameName = placedByName.get(a.name);
+      if (sameName && sameName.some((prev) => meters(prev, a) < dedupRadius)) continue;
+      existingIds.add(a.id);
+      if (!placedByName.has(a.name)) placedByName.set(a.name, []);
+      placedByName.get(a.name).push(a);
+      arr.push(a);
+    }
     // In a street close-up, a selected shop or intersection takes label priority over the center.
     if (shop || selected?.kind) {
       const index = arr.findIndex((p) => p.id === (shop || selected).id);
@@ -221,7 +377,7 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
     }
     if (meters(center, exampleCenter) < 20000) arr.push(lake);
     return arr;
-  }, [center, pins, selected, gridMarks, fix, shop]);
+  }, [center, pins, selected, gridMarks, fix, shop, visibleAnnotations]);
   const gridLines = useMemo(() => {
     const lines = makeGrid(center, radius * 1000);
     if (
@@ -244,6 +400,9 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
     gridLines,
     route,
     center,
+    packAnnotations,
+    compactNamedMode,
+    canVector,
   };
   function screenSpan(km) {
     const el = root.current;
@@ -338,41 +497,71 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
     const w = el.clientWidth,
       h = el.clientHeight,
       boxes = [
-        { x: w - 65, y: 0, w: 65, h: 67 },
-        { x: w - 65, y: h - 195, w: 65, h: 160 },
-        { x: 0, y: h - 62, w: 184, h: 62 },
+        { x: 0, y: 0, w: Math.min(w * 0.62, 226), h: storefronts.length > 0 && !state.current.picking ? 104 : 54 },
+        { x: w - 68, y: 0, w: 68, h: 68 },
+        { x: w - 68, y: h - 200, w: 68, h: 170 },
+        { x: 0, y: h - 66, w: Math.min(w * (state.current.canVector ? 0.8 : 0.72), state.current.canVector ? 378 : 304), h: 66 },
       ];
+    // Phase 0 (PREPARE UNMEASURED): project & temporarily mount only unmeasured in-viewport nodes before reading sizes
+    const projected = [];
+    const needMeasure = [];
     for (const marker of state.current.marks) {
       const node = markerNodes.current.get(marker.id);
       if (!node) continue;
       const pt = engine.project(marker);
       if (!pt || pt.x < 9 || pt.x > w - 9 || pt.y < 9 || pt.y > h - 8) {
-        node.style.visibility = "hidden";
+        projected.push({ marker, node, hidden: true });
         continue;
       }
-      let size = measureCache.current.get(node);
-      if (!size) {
-        size = [node.offsetWidth || 75, node.offsetHeight || 34];
-        measureCache.current.set(node, size);
+      const cached = measureCache.current.get(node);
+      if (!cached) {
+        node.style.visibility = "hidden";
+        node.style.display = "";
+        needMeasure.push({ marker, node, pt });
       }
-      const [mw, mh] = size,
-        x = Math.round(pt.x - mw / 2),
-        y = Math.round(pt.y - mh - 4);
+      projected.push({ marker, node, pt, size: cached, hidden: false });
+    }
+    // Phase 1 (READ ONLY): single layout pass for newly visible unmeasured pins (zero read/write thrashing)
+    for (const item of needMeasure) {
+      const size = [item.node.offsetWidth || 75, item.node.offsetHeight || 34];
+      measureCache.current.set(item.node, size);
+    }
+    // Phase 2 (WRITE ONLY): compute AABB placement & commit minimal DOM style writes (display:none when culled)
+    for (const item of projected) {
+      const { marker, node } = item;
+      if (item.hidden) {
+        if (node.style.display !== "none") node.style.display = "none";
+        if (node.getAttribute("aria-hidden") !== "true") node.setAttribute("aria-hidden", "true");
+        continue;
+      }
+      const isRoad = marker.type === "road";
+      const isCompact =
+        isCompactBuildingNumber(marker) ||
+        isRoad ||
+        (state.current.compactNamedMode && isCompactNamedBuilding(marker));
+      const padX = isRoad ? 1 : isCompact ? 2 : 5;
+      const padY = isRoad ? 1 : isCompact ? 2 : 4;
+      const [mw, mh] = item.size || measureCache.current.get(node) || (isCompact ? [44, 20] : [75, 34]),
+        x = Math.round(item.pt.x - mw / 2),
+        y = Math.round(isCompact ? item.pt.y - mh / 2 : item.pt.y - mh - 4);
       const b = { x, y, w: mw, h: mh };
       const clips = x < 2 || x + mw > w - 2 || y < 0 || y + mh > h;
       const overlaps = boxes.some(
         (v) =>
-          x < v.x + v.w + 5 &&
-          x + mw + 5 > v.x &&
-          y < v.y + v.h + 4 &&
-          y + mh + 4 > v.y,
+          x < v.x + v.w + padX &&
+          x + mw + padX > v.x &&
+          y < v.y + v.h + padY &&
+          y + mh + padY > v.y,
       );
       if (clips || overlaps) {
-        node.style.visibility = "hidden";
+        if (node.style.display !== "none") node.style.display = "none";
+        if (node.getAttribute("aria-hidden") !== "true") node.setAttribute("aria-hidden", "true");
         continue;
       }
       if (marker.type !== "water") boxes.push(b);
-      node.style.visibility = "visible";
+      if (node.style.display !== "") node.style.display = "";
+      if (node.style.visibility !== "visible") node.style.visibility = "visible";
+      if (node.hasAttribute("aria-hidden")) node.removeAttribute("aria-hidden");
       node.style.transform = `translate3d(${x}px,${y}px,0)`;
     }
     if (engine.mode === "model" && three.current?.dataset.closeView && three.current.dataset.closeView !== "off") {
@@ -394,6 +583,19 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
     }
     const limited = Boolean(engine.atPhotoLimit?.());
     if (limitRef.current !== limited) { limitRef.current = limited; setAtPhotoLimit(limited); }
+    // Debounce viewport-aware Amap-3D annotation refresh so continuous panning never triggers mid-drag React re-renders!
+    const cPt = engine.center?.();
+    const curRange = engine.range?.() || 2400;
+    if (cPt && Number.isFinite(cPt.lat) && Number.isFinite(cPt.lon)) {
+      const prev = camFocusRef.current;
+      const moved = meters(prev, cPt);
+      const zoomRatio = Math.abs(curRange - prev.range) / Math.max(120, prev.range);
+      if (moved > Math.max(45, curRange * 0.1) || zoomRatio > 0.14) {
+        clearTimeout(camFocusTimer.current);
+        const nextFocus = { lat: cPt.lat, lon: cPt.lon, range: curRange };
+        camFocusTimer.current = setTimeout(() => setCamFocus(nextFocus), 130);
+      }
+    }
     if (compass.current)
       compass.current.style.transform = `rotate(${-engine.heading()}deg)`;
     if (scale.current) {
@@ -491,18 +693,68 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
         document.head.append(preload);
         ctl.signal.addEventListener("abort", () => preload.remove(), { once: true });
       }
+      const handleFootprintClick = (hit) => {
+        const anns = state.current.packAnnotations || [];
+        let match = hit.osm ? anns.find((a) => a.id === `bld:${hit.osm}`) : null;
+        if (!match) {
+          let bestD = 20;
+          for (const a of anns) {
+            if (a.type !== "building") continue;
+            const d = meters(hit, a);
+            if (d < bestD) {
+              bestD = d;
+              match = a;
+            }
+          }
+        }
+        if (match) {
+          state.current.onSelect(match);
+          return;
+        }
+        const floors = Math.max(1, Math.round((hit.h || 14) / 3.1));
+        state.current.onSelect({
+          id: hit.osm
+            ? `bld:${hit.osm}`
+            : `bld:${hit.lat.toFixed(5)},${hit.lon.toFixed(5)}`,
+          name: "建筑轮廓",
+          type: "building",
+          label: "建筑",
+          sub: `约${floors}层 · 点此标楼号`,
+          lat: hit.lat,
+          lon: hit.lon,
+          h: hit.h || 14,
+          editable: true,
+          _isPackAnn: true,
+        });
+      };
       const ready =
-        desired === "model"
-          ? import("./modelEngine.js").then((mod) => {
+        desired === "vector"
+          ? import("./map/amapVectorLayer.js").then((mod) => {
               if (ctl.signal.aborted) throw Error("取消");
-              return mod.modelMap(three.current, area, callbacks, ctl.signal);
+              return mod.vectorMap(
+                three.current,
+                area,
+                activePack,
+                viewTarget.current.p,
+                {
+                  ...callbacks,
+                  isPicking: () => state.current.picking,
+                  onFootprintClick: handleFootprintClick,
+                },
+                ctl.signal,
+              );
             })
-          : globeMap(
-              three.current,
-              viewTarget.current.p,
-              callbacks,
-              ctl.signal,
-            );
+          : desired === "model"
+            ? import("./modelEngine.js").then((mod) => {
+                if (ctl.signal.aborted) throw Error("取消");
+                return mod.modelMap(three.current, area, callbacks, ctl.signal);
+              })
+            : globeMap(
+                three.current,
+                viewTarget.current.p,
+                callbacks,
+                ctl.signal,
+              );
       ready
         .then((engine) => {
           if (ctl.signal.aborted) {
@@ -532,10 +784,25 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
         globe.dispose();
       }
     };
-  }, [desired, area]);
+  }, [desired, area, vectorPackId]);
   useEffect(() => {
-    if (area?.radiiKm && meters(center, area) < 2) fitArea();
-    else showNeighborhood();
+    active.current?.setPaused?.(suspended);
+  }, [suspended, mode]);
+  useEffect(() => {
+    const osmId = selected?.id?.startsWith("bld:") ? selected.id.slice(4) : "";
+    active.current?.setSelectedBuilding?.(osmId);
+  }, [selected, mode]);
+  useEffect(() => {
+    setBldgSearchOpen(false);
+    setBldgQuery("");
+    if (desired === "vector") {
+      setCamFocus({ lat: center.lat, lon: center.lon, range: 950 });
+      move(center, 950);
+    } else {
+      setCamFocus({ lat: center.lat, lon: center.lon, range: 2200 });
+      if (area?.radiiKm && meters(center, area) < 2) fitArea();
+      else showNeighborhood();
+    }
   }, [center]);
   const lastRadius = useRef(radius);
   useEffect(() => {
@@ -549,7 +816,6 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
     draw.current();
   }, [gridLines, route]);
   useLayoutEffect(() => {
-    measureCache.current.clear();
     draw.current();
   }, [marks, mode, visiting, full.expanded]);
   function switchMode(next) {
@@ -558,12 +824,29 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
       notify("此设备需要启用 WebGL 2 才能显示三维地形。");
       return;
     }
-    if (active.current)
+    if (active.current) {
+      const curCenter = active.current.center();
+      const curSpan = active.current.range();
+      const nextSpan =
+        next === "vector" ? Math.min(curSpan, 1050) : curSpan;
       viewTarget.current = {
-        p: active.current.center(),
-        span: active.current.range(),
+        p: curCenter,
+        span: nextSpan,
       };
+      if (next === "vector") {
+        setCamFocus({ lat: curCenter.lat, lon: curCenter.lon, range: nextSpan });
+      }
+    }
     setWanted(next);
+  }
+  function selectBldgResult(item) {
+    if (!item) return;
+    const span = 480;
+    setCamFocus({ lat: item.lat, lon: item.lon, range: span });
+    move(item, span);
+    onSelect(item);
+    setBldgSearchOpen(false);
+    notify?.(`已定位到 ${item.name}`);
   }
   function toggleGrid() {
     if (!grid) fitArea();
@@ -628,11 +911,90 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
           {full.expanded ? <Minimize /> : <Maximize />}{full.expanded ? "退出全屏" : "全屏地图"}
         </button>
       </div>
+      {bldgSearchOpen && packAnnotations.length > 0 && (
+        <div className="bldg-search-panel" role="search" aria-label="本区楼号与建筑快速查找">
+          <div className="bldg-search-row">
+            <Search size={18} aria-hidden="true" />
+            <input
+              ref={bldgInputRef}
+              type="search"
+              value={bldgQuery}
+              onChange={(e) => setBldgQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && bldgResults[0]) selectBldgResult(bldgResults[0]);
+                if (e.key === "Escape") setBldgSearchOpen(false);
+              }}
+              placeholder="搜本区楼号、小区或建筑，如 14号楼、16幢、大华饭店"
+              aria-label="输入楼号或建筑名称"
+            />
+            {bldgQuery && (
+              <button
+                type="button"
+                className="bldg-search-clear"
+                aria-label="清空搜索"
+                onClick={() => {
+                  setBldgQuery("");
+                  bldgInputRef.current?.focus();
+                }}
+              >
+                <X size={16} />
+              </button>
+            )}
+            <button
+              type="button"
+              className="bldg-search-close"
+              onClick={() => setBldgSearchOpen(false)}
+            >
+              收起
+            </button>
+          </div>
+          {!bldgQuery.trim() && bldgQuickChips.length > 0 && (
+            <div className="bldg-search-chips" role="group" aria-label="本区常查建筑">
+              <span>试试搜：</span>
+              {bldgQuickChips.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => setBldgQuery(chip)}
+                >
+                  {chip}
+                </button>
+              ))}
+            </div>
+          )}
+          {bldgQuery.trim() && (
+            <div className="bldg-search-results" role="list">
+              {bldgResults.length > 0 ? (
+                bldgResults.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="listitem"
+                    onClick={() => selectBldgResult(item)}
+                  >
+                    <Building2 size={16} aria-hidden="true" />
+                    <span className="bldg-res-main">
+                      <strong>{item.name}</strong>
+                      <small>{item.sub || item.label || "建筑"}</small>
+                    </span>
+                    <em className="bldg-res-dist">{distanceText(item._distM)}</em>
+                  </button>
+                ))
+              ) : (
+                <p className="bldg-search-empty">
+                  未在本区离线标注中找到“{bldgQuery.trim()}”，可换个简称或直接在建筑图上点选楼栋。
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
       <div
         ref={root}
         className={"map-stage" + (picking ? " picking" : "")}
         data-mode={mode}
         data-model={mode === "model" ? metadata?.id : undefined}
+        style={suspended ? { visibility: "hidden", contentVisibility: "hidden" } : undefined}
       >
         <div
           ref={flat}
@@ -677,12 +1039,52 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
                   {p.name}
                 </span>
               );
+            if (p.type === "road")
+              return (
+                <span
+                  key={p.id}
+                  ref={set}
+                  className="mapmark map-road-label"
+                >
+                  {p.name}
+                </span>
+              );
             if (p.id === shop?.id) return (
               <button key={p.id} ref={set} className="mapmark facade-pin" aria-label={`放大${p.name}的门面实拍`} onClick={() => onStreetPhoto(p)}>
                 <img key={p.photo} src={p.photo} alt="" onError={e => { e.currentTarget.hidden = true; }} />
                 <span><Camera size={15} />{p.name}</span>
               </button>
             );
+            if (isCompactBuildingNumber(p)) {
+              const compPrefix = p.sub ? p.sub.split(" · ")[0] : "";
+              return (
+                <button
+                  key={p.id}
+                  ref={set}
+                  className={`mapmark amap-bldg-tag ${p.customLabeled ? "custom-labeled" : ""} ${p.id === selected?.id ? "chosen" : ""}`}
+                  aria-label={`${compPrefix ? compPrefix + " " : ""}${p.name}`}
+                  title={`${compPrefix ? compPrefix + " · " : ""}${p.name}${p.sub ? ` (${p.sub})` : ""}`}
+                  onClick={() => (picking ? onPick(p) : onSelect(p))}
+                >
+                  {p.name}
+                </button>
+              );
+            }
+            if (compactNamedMode && isCompactNamedBuilding(p)) {
+              return (
+                <button
+                  key={p.id}
+                  ref={set}
+                  className={`mapmark amap-bldg-named ${p.customLabeled ? "custom-labeled" : ""} ${p.id === selected?.id ? "chosen" : ""}`}
+                  aria-label={p.name}
+                  title={`${p.name}${p.sub ? ` (${p.sub})` : ""}`}
+                  onClick={() => (picking ? onPick(p) : onSelect(p))}
+                >
+                  <Building2 size={12} strokeWidth={2.2} aria-hidden="true" />
+                  <span>{p.name}</span>
+                </button>
+              );
+            }
             const central = p.type === "center",
               gps = p.type === "gps",
               meta = types[p.type] || types.point,
@@ -697,7 +1099,7 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
               <button
                 key={p.id}
                 ref={set}
-                className={`mapmark place-pin ${central ? "central" : gps ? "gps" : meta.color} ${p.id === selected?.id ? "chosen" : ""}`}
+                className={`mapmark place-pin ${central ? "central" : gps ? "gps" : meta.color} ${p._isPackAnn ? `amap-pin amap-${p.type}` : ""} ${p.id === selected?.id ? "chosen" : ""}`}
                 aria-label={(central ? "地图中心，" : "") + p.name}
                 onClick={() =>
                   picking
@@ -708,24 +1110,41 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
                 }
               >
                 <i>
-                  <Icon size={16} strokeWidth={2.6} />
+                  <Icon size={p._isPackAnn ? 14 : 16} strokeWidth={2.5} />
                 </i>
-                <span>{p.name}</span>
+                <span>
+                  {p.name}
+                  {p._isPackAnn && p.type === "bus" && p.sub && (
+                    <em className="pin-sub">{p.sub.split(" / ").slice(0, 2).join("/")}</em>
+                  )}
+                </span>
               </button>
             );
           })}
         </div>
         <div className="sat-badge" data-status={imageStates[mode]}>
           <i />
-          {mode === "model" && closeView === "satellite" ? photoStatus : mode === "model" && closeView === "model" ? "立体近景 · 模拟外观" : mode === "model" && closeView === "loading" ? "正在绘制近景" : imageStates[mode] === "partial"
-            ? "部分影像未载入"
-            : imageStates[mode] === "loading"
-              ? "正在加载卫星影像"
-              : mode === "model"
-                ? texture === "local"
-                  ? "本地卫星底图"
-                  : area?.anchorId === "ruiheyuan" ? "卫星存档 · Esri" : "卫星影像 · Esri"
-                : "卫星影像"}
+          {mode === "vector"
+            ? imageStates.vector === "loading"
+              ? "正在绘制建筑图"
+              : "高德风建筑图 · 实测轮廓"
+            : mode === "model" && closeView === "satellite"
+              ? photoStatus
+              : mode === "model" && closeView === "model"
+                ? "立体近景 · 模拟外观"
+                : mode === "model" && closeView === "loading"
+                  ? "正在绘制近景"
+                  : imageStates[mode] === "partial"
+                    ? "部分影像未载入"
+                    : imageStates[mode] === "loading"
+                      ? "正在加载卫星影像"
+                      : mode === "model"
+                        ? texture === "local"
+                          ? "本地卫星底图"
+                          : area?.anchorId === "ruiheyuan"
+                            ? "卫星存档 · Esri"
+                            : "卫星影像 · Esri"
+                        : "卫星影像"}
         </div>
         {!picking && !shop && storefronts.length > 0 && <button className="visit-shops" onClick={() => visit(storefronts[0])}>
           <Camera size={19} />看店面实拍
@@ -783,6 +1202,15 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
             >
               <Building2 size={16} />
               {area.anchorId === "ruiheyuan" ? "卫星实景" : `${area.radius / 1000}公里模型`}
+            </button>
+          )}
+          {canVector && (
+            <button
+              aria-pressed={mode === "vector"}
+              onClick={() => switchMode("vector")}
+            >
+              <MapIcon size={16} />
+              建筑图
             </button>
           )}
           <button
@@ -858,62 +1286,93 @@ const NeighborhoodMap = forwardRef(function NeighborhoodMap(
         </div>
       )}
       <div className="map-foot">
-        {mode === "model" && closeView !== "off" && <button aria-label="镜头动效" aria-pressed={motion && !reduced} disabled={reduced} onClick={toggleMotion}>{motion && !reduced ? "动效开" : "动效关"}</button>}
-        <button className="street-view" onClick={streetView}>
-          <ScanSearch size={18} />
-          看清街区
-        </button>
-        {mode === "model" && (
-          <div className="map-rotate" role="group" aria-label="环看三维模型">
-            <button
-              aria-label="向左环看45度"
-              title="向左环看"
-              onClick={() => active.current?.rotateBy(-45)}
-            >
-              <RotateCcw size={18} />
-            </button>
-            <button
-              aria-label="向右环看45度"
-              title="向右环看"
-              onClick={() => active.current?.rotateBy(45)}
-            >
-              <RotateCw size={18} />
-            </button>
-          </div>
-        )}
-        {mode === "model" && closeView !== "model" && (
-          <button
-            className="lighting-btn"
-            aria-label="切换实景光影"
-            title="切换实景光影（晴日 / 暖阳 / 柔和）"
-            onClick={cycleLighting}
-          >
-            <Sun size={17} />
-            {lightingCycle.find(([k]) => k === lighting)?.[1] || "晴日"}
+        <div className="map-foot-tools">
+          {mode === "model" && closeView !== "off" && <button aria-label="镜头动效" aria-pressed={motion && !reduced} disabled={reduced} onClick={toggleMotion}>{motion && !reduced ? "动效开" : "动效关"}</button>}
+          <button className="street-view" onClick={streetView}>
+            <ScanSearch size={18} />
+            看清街区
           </button>
-        )}
-        {mode === "model" && closeView !== "satellite" && (
-          <button
-            aria-pressed={showBuildings}
-            onClick={() =>
-              setShowBuildings(active.current?.toggleBuildings?.() ?? true)
-            }
-          >
-            <Building2 size={17} />
-            楼体示意
+          {packAnnotations.length > 0 && (
+            <button
+              type="button"
+              className="bldg-search-toggle"
+              aria-pressed={bldgSearchOpen}
+              onClick={() => {
+                const next = !bldgSearchOpen;
+                setBldgSearchOpen(next);
+                if (next) setTimeout(() => bldgInputRef.current?.focus(), 40);
+              }}
+            >
+              <Search size={17} />
+              搜楼号
+            </button>
+          )}
+          {mode === "model" && (
+            <div className="map-rotate" role="group" aria-label="环看三维模型">
+              <button
+                aria-label="向左环看45度"
+                title="向左环看"
+                onClick={() => active.current?.rotateBy(-45)}
+              >
+                <RotateCcw size={18} />
+              </button>
+              <button
+                aria-label="向右环看45度"
+                title="向右环看"
+                onClick={() => active.current?.rotateBy(45)}
+              >
+                <RotateCw size={18} />
+              </button>
+            </div>
+          )}
+          {mode === "model" && closeView !== "model" && (
+            <button
+              className="lighting-btn"
+              aria-label="切换实景光影"
+              title="切换实景光影（晴日 / 暖阳 / 柔和）"
+              onClick={cycleLighting}
+            >
+              <Sun size={17} />
+              {lightingCycle.find(([k]) => k === lighting)?.[1] || "晴日"}
+            </button>
+          )}
+          {mode === "model" && closeView !== "satellite" && (
+            <button
+              aria-pressed={showBuildings}
+              onClick={() =>
+                setShowBuildings(active.current?.toggleBuildings?.() ?? true)
+              }
+            >
+              <Building2 size={17} />
+              楼体示意
+              <span className="switch-track">
+                <i />
+              </span>
+            </button>
+          )}
+          {grid && <span className="grid-hint">点方位可放大该区</span>}
+          <button aria-pressed={grid} onClick={toggleGrid}>
+            <Grid3X3 size={17} />
+            九宫格
             <span className="switch-track">
               <i />
             </span>
           </button>
+        </div>
+        {packAnnotations.length > 0 && (
+          <div className="map-ann-filters" role="group" aria-label="地图三维标注筛选">
+            {[...LABEL_FILTERS, { id: "off", label: "隐藏" }].map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={annFilter === f.id}
+                onClick={() => setAnnFilter(f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
         )}
-        {grid && <span className="grid-hint">点方位可放大该区</span>}
-        <button aria-pressed={grid} onClick={toggleGrid}>
-          <Grid3X3 size={17} />
-          九宫格
-          <span className="switch-track">
-            <i />
-          </span>
-        </button>
       </div>
       {mode === "model" && area && metadata?.id === area.id && (
         <details className="model-facts">
